@@ -1,0 +1,50 @@
+{
+  "v": 1,
+  "mode": "omelette",
+  "root": "project/",
+  "title": "ウズベキスタンInstagram投稿セット",
+  "entry": "tmp-uz.dc.html",
+  "pages": [
+    {
+      "path": "tmp-uz.dc.html",
+      "title": "tmp-uz",
+      "kind": "page"
+    },
+    {
+      "path": "tmp-pf.dc.html",
+      "title": "tmp-pf",
+      "kind": "page"
+    },
+    {
+      "path": "プロフィール投稿イメージ.dc.html",
+      "title": "プロフィール投稿イメージ",
+      "kind": "page"
+    },
+    {
+      "path": "ウズベキスタン投稿10本.dc.html",
+      "title": "ウズベキスタン投稿10本",
+      "kind": "page"
+    }
+  ],
+  "migratorVersion": "artifact-migrator (claude-design-backend ed667f7ac9c1)",
+  "createdAt": "2026-11-06T02:14:14.311Z",
+  "source": {
+    "v": 1,
+    "app": "claude-design",
+    "url": "https://claude.ai/design/p/52432af6-5ff2-4e20-8322-2c17d1ba2087",
+    "projectId": "52432af6-5ff2-4e20-8322-2c17d1ba2087",
+    "exportedAt": "2026-11-06T02:14:14.311Z"
+  },
+  "report": {
+    "itemsVersion": 2,
+    "pages": {
+      "total": 4,
+      "ok": 4,
+      "partial": 0,
+      "notMigrated": 0
+    },
+    "items": [],
+    "truncated": 0,
+    "truncatedLeftOut": 0
+  }
+}

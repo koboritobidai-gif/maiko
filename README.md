@@ -6,6 +6,8 @@
 - 本番 URL: https://maiko-self.vercel.app
 - 技術構成: Vite + React + TypeScript + Recharts（静的 SPA、Vercel デプロイ）
 
+> ウズベキスタン SNS（@uznow_jp）の投稿素材は [`uz-now/`](uz-now/README.md) にあります（ダッシュボードとは独立）。
+
 ---
 
 ## 表示する指標

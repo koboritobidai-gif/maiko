@@ -1,0 +1,1094 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>UZ NOW 投稿メーカー</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<style>
+/* 白地に теal の見出しと金のアクセント。上から テーマ → 入れたい文言 → 生成 → スライド → キャプション */
+:root{
+  --bg:#FFFFFF;
+  --panel:#F5F9FA;
+  --panel-2:#EAF1F3;
+  --line:#DBE6E9;
+  --ink:#0E3B49;
+  --fg:#16323C;
+  --fg-dim:#65838D;
+  --gold:#F2C14E;
+  --gold-deep:#8A6410;
+  --warn:#B4541F;
+  --ok:#1F8A5B;
+  color-scheme: light;
+  --font:"Noto Sans JP", system-ui, sans-serif;
+}
+*{box-sizing:border-box}
+body{
+  background:var(--bg); color:var(--fg); font-family:var(--font);
+  font-size:15px; line-height:1.6; -webkit-text-size-adjust:100%;
+}
+.wrap{
+  max-width:680px; margin:0 auto;
+  padding-left:max(16px, env(safe-area-inset-left,0px));
+  padding-right:max(16px, env(safe-area-inset-right,0px));
+  padding-block:0 56px;
+}
+header{
+  position:sticky; top:env(safe-area-inset-top,0px); z-index:10;
+  background:var(--bg); padding-block:14px 11px;
+  border-bottom:1px solid var(--line); margin-bottom:4px;
+}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+.brandrow{display:flex;align-items:center;justify-content:space-between;gap:12px}
+h1{margin:0;font-size:17px;font-weight:900;letter-spacing:.14em;font-style:italic;text-transform:uppercase;color:var(--ink)}
+h1 span{font-style:normal;letter-spacing:.02em;text-transform:none;font-size:13px;color:var(--fg-dim);font-weight:500;margin-left:8px}
+.stat{font-size:11px;color:var(--fg-dim);padding:5px 11px;border:1px solid var(--line);border-radius:999px;white-space:nowrap}
+
+section{background:var(--panel);border-radius:18px;padding:16px;margin-top:12px;border:1px solid var(--line)}
+section.lead{background:#FFFDF6;border-color:var(--gold)}
+.lbl{font-size:10px;letter-spacing:.2em;color:var(--fg-dim);font-weight:700;text-transform:uppercase;margin-bottom:10px}
+.lbl b{color:var(--ink);font-weight:900;letter-spacing:.02em;text-transform:none;font-size:13px;margin-left:8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:#fff;color:var(--fg);border:1px solid var(--line);border-radius:999px;padding:13px 18px;min-height:46px;font:600 15px/1 var(--font);cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--gold);color:var(--ink);border-color:var(--gold);font-weight:900}
+.chip:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+
+label.field{display:block;margin-top:12px}
+label.field > span{display:block;font-size:11px;color:var(--fg-dim);margin-bottom:5px;letter-spacing:.06em}
+input[type=text],textarea,select{
+  width:100%;background:#fff;color:var(--fg);border:1px solid var(--line);
+  border-radius:11px;padding:12px 13px;font:400 16px/1.65 var(--font);
+}
+textarea{resize:vertical;min-height:112px}
+input:focus,textarea:focus,select:focus{outline:2px solid var(--ink);outline-offset:1px;border-color:transparent}
+.hint{font-size:12px;color:var(--fg-dim);margin-top:7px;line-height:1.55}
+
+.btn{background:var(--ink);color:#fff;border:0;border-radius:11px;padding:15px 18px;min-height:48px;font:900 15px/1 var(--font);cursor:pointer}
+.btn.gold{background:var(--gold);color:var(--ink)}
+.btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line);font-weight:700}
+.btn.sm{padding:12px 14px;min-height:44px;font-size:14px}
+.mini{font-size:13px;color:var(--fg-dim);font-weight:700;font-variant-numeric:tabular-nums}
+.strip{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;-webkit-overflow-scrolling:touch;margin-bottom:12px}
+.strip button{flex:0 0 auto;min-width:46px;height:46px;border-radius:12px;border:1px solid var(--line);background:#fff;color:var(--fg);font:900 15px/1 var(--font);cursor:pointer}
+.strip button.nophoto{border-style:dashed;color:var(--fg-dim)}
+.strip button[aria-current="true"]{background:var(--ink);color:#fff;border-color:var(--ink);border-style:solid}
+.pager{display:flex;gap:10px;align-items:center;justify-content:space-between;margin-top:14px}
+.pager .btn{flex:1;max-width:120px}
+.btn:disabled{opacity:.42;cursor:default}
+.btn:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.row.end{justify-content:flex-end}
+
+.slide{border:1px solid var(--line);border-radius:14px;padding:13px;margin-top:10px;background:#fff}
+.slide h3{margin:0 0 10px;font-size:12px;letter-spacing:.08em;color:var(--gold-deep);font-weight:900;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.slide h3 em{font-style:normal;color:var(--fg-dim);font-weight:700;letter-spacing:.02em;font-size:13px;cursor:pointer;padding:9px 12px;border:1px solid var(--line);border-radius:9px}
+section.fix{background:#F2F7F9;border-color:#C3D8DE}
+.pick{display:block;cursor:pointer}
+.pick canvas{width:100%;max-width:100%;height:auto;border-radius:12px;display:block;background:var(--panel-2)}
+.pickbtn{display:block;margin-top:9px;text-align:center;background:var(--gold);color:var(--ink);padding:13px;border-radius:11px;font:900 14px/1 var(--font)}
+.pick input:focus-visible + .pickbtn,.pickbtn:hover{outline:2px solid var(--ink);outline-offset:2px}
+label.btn{display:inline-block;cursor:pointer}
+input[type=range]{width:100%;accent-color:var(--ink)}
+
+.preview{margin-top:12px}
+.preview canvas{width:100%;max-width:100%;height:auto;border-radius:12px;display:block;background:var(--panel-2)}
+
+.check{margin-top:10px;font-size:13px;display:flex;flex-direction:column;gap:5px}
+.check div{display:flex;gap:7px;align-items:flex-start}
+.check .ic{flex:0 0 auto;font-weight:900}
+.ok .ic{color:var(--ok)} .ng .ic{color:var(--warn)} .ng{color:var(--warn)}
+
+.tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:9px}
+.tag{background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 13px;font-size:13px;display:flex;align-items:center;gap:7px}
+.tag.lock{background:#FFF7E3;border-color:var(--gold);color:var(--gold-deep);font-weight:700}
+.tag{min-height:42px}
+.tag button{background:0;border:0;color:var(--fg-dim);font-size:19px;cursor:pointer;padding:0 2px 0 4px;line-height:1}
+
+.drafts{display:flex;flex-direction:column;gap:7px;margin-top:10px}
+.draft{display:flex;align-items:center;justify-content:space-between;gap:9px;border:1px solid var(--line);border-radius:10px;padding:9px 12px;font-size:13px;background:#fff}
+.draft span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+.toast{
+  position:fixed;left:50%;transform:translateX(-50%);
+  bottom:calc(18px + env(safe-area-inset-bottom,0px));
+  background:var(--ink);color:#fff;font-weight:900;font-size:13px;
+  padding:11px 20px;border-radius:999px;z-index:50;box-shadow:0 8px 28px rgba(14,59,73,.26);
+  max-width:90vw;text-align:center
+}
+@media (prefers-reduced-motion:no-preference){.toast{animation:pop .2s ease-out}}
+@keyframes pop{from{opacity:0;transform:translate(-50%,8px)}to{opacity:1;transform:translate(-50%,0)}}
+.spin{display:inline-block;width:13px;height:13px;border:2px solid rgba(255,255,255,.45);border-top-color:#fff;border-radius:50%;vertical-align:-2px;margin-right:7px}
+@media (prefers-reduced-motion:no-preference){.spin{animation:sp .8s linear infinite}}
+@keyframes sp{to{transform:rotate(360deg)}}
+</style>
+
+<div class="wrap">
+<header>
+  <div class="brandrow">
+    <h1>UZ NOW<span>投稿メーカー</span></h1>
+    <div class="stat" id="stat">下書き未保存</div>
+  </div>
+</header>
+
+<section>
+  <div class="lbl">Theme <b>テーマ</b></div>
+  <div class="chips" id="themes"></div>
+  <div class="lbl" style="margin-top:16px">Size <b>サイズ</b></div>
+  <div class="chips" id="sizes"></div>
+  <div class="lbl" style="margin-top:16px">Count <b>枚数</b></div>
+  <div class="chips" id="counts"></div>
+</section>
+
+<section class="lead">
+  <div class="lbl">Must <b>必ず入れたい文言</b></div>
+  <textarea id="must" placeholder="1行に1つ書いてください。
+
+ORIENT STAR KHIVA
+19世紀の神学校がそのままホテル
+客室130室
+1泊 シングル70ドル／ダブル95ドル
+朝食はビュッフェ
+カルタ・ミナルのすぐ隣"></textarea>
+  <label class="field"><span>画像に入れるブランド行（任意・全スライド共通）</span>
+    <input type="text" id="brandline" placeholder="例：ORIENT STAR KHIVA">
+  </label>
+  <div class="row" style="margin-top:12px">
+    <button class="btn gold" id="gen">文章を作る</button>
+    <button class="btn ghost sm" id="addslide">1枚足す</button>
+  </div>
+  <div class="hint" id="genhint">書いた文言だけを使って、画像の文字とキャプションをまとめて作ります。ここに無い数字や固有名詞は出しません。</div>
+</section>
+
+<section class="fix">
+  <div class="lbl">Revise <b>直したいところ</b></div>
+  <textarea id="order" placeholder="ふつうの言葉で書いてください。まとめて直します。
+
+3枚目の見出しが長いので短く
+「絶対」という言葉はいらない
+料金のスライドを1枚足して
+キャプションをもっと短く
+全体をやさしい言い方に"></textarea>
+  <div class="row" style="margin-top:12px">
+    <button class="btn" id="fix">この指示で直す</button>
+  </div>
+  <div class="hint" id="fixhint">言われたところだけを直します。ほかの文言はそのまま残ります。</div>
+</section>
+
+<section>
+  <div class="lbl">Slides <b>スライド</b></div>
+  <div class="hint" id="slidenote" style="margin:-4px 0 10px">写真をここで選んでください。文言を直したいときは、上の「直したいところ」に書くか、下の欄を書き換えてください。</div>
+  <div class="row" style="margin-bottom:12px">
+    <label class="btn gold">📷　写真をまとめて選ぶ<input type="file" id="pickall" accept="image/*" multiple hidden></label>
+  </div>
+  <div class="hint" style="margin:-6px 0 12px">選んだ順に1枚目から入ります。番号が点線の枚は、まだ写真が入っていません。</div>
+  <div id="slides"></div>
+  <div class="row end" style="margin-top:12px">
+    <button class="btn ghost sm" id="zip">全スライドをZIPで保存</button>
+  </div>
+  <div class="hint" id="savehint"></div>
+</section>
+
+<section>
+  <div class="lbl">Caption <b>キャプション</b></div>
+  <textarea id="caption" placeholder="「文章を作る」を押すとここに入ります"></textarea>
+  <div class="lbl" style="margin-top:14px">Hashtags <b>ハッシュタグ（5つまで）</b></div>
+  <div class="tags" id="tags"></div>
+  <label class="field"><span>追加する（#は不要・入力してEnter）</span>
+    <input type="text" id="newtag" placeholder="ウズベキスタン">
+  </label>
+  <div class="check" id="check"></div>
+  <div class="row" style="margin-top:12px">
+    <button class="btn" id="copycap">キャプションをコピー</button>
+  </div>
+</section>
+
+<section>
+  <div class="lbl">Drafts <b>下書き</b></div>
+  <div class="row">
+    <input type="text" id="draftname" placeholder="下書きの名前" style="flex:1;min-width:140px">
+    <button class="btn sm" id="savedraft">保存</button>
+  </div>
+  <div class="drafts" id="draftlist"></div>
+  <div class="hint">文字だけ保存されます。写真は毎回選び直してください。</div>
+</section>
+</div>
+
+<script>
+"use strict";
+
+const THEMES = [
+  {k:"stay",   n:"ホテル・宿",       eyebrow:"STAY"},
+  {k:"food",   n:"グルメ",           eyebrow:"FOOD"},
+  {k:"prices", n:"物価・費用",       eyebrow:"PRICES"},
+  {k:"budget", n:"予算",             eyebrow:"BUDGET"},
+  {k:"market", n:"経済・市況",       eyebrow:"MARKET"},
+  {k:"before", n:"渡航前の準備",     eyebrow:"BEFORE YOU GO"},
+  {k:"route",  n:"モデルコース",     eyebrow:"ROUTE"},
+  {k:"intro",  n:"入門（〜って何？）", eyebrow:"UZBEKISTAN"},
+];
+const SIZES = [
+  {k:"feed",   n:"カルーセル 4:5", W:1080, H:1350},
+  {k:"square", n:"正方形 1:1",      W:1080, H:1080},
+  {k:"reel",   n:"リール表紙 9:16", W:1080, H:1920},
+];
+const COUNTS = [5,6,7,8,9];
+const LOCKED_TAG = "uzbekistantravel";
+const PAD = 80;
+
+const state = {
+  theme:"stay", size:"feed", count:7, brand:"",
+  slides:[], cur:0, tags:["ウズベキスタン"], draftId:null,
+};
+
+const $ = (id) => document.getElementById(id);
+let fontsReady = false;
+let downloads = null, db = null, sample = null, busy = false;
+
+/* ================= 描画 ================= */
+
+const sizeOf  = () => SIZES.find(s=>s.k===state.size) || SIZES[0];
+const themeOf = () => THEMES.find(t=>t.k===state.theme) || THEMES[0];
+
+function setLS(c, px){ try{ c.letterSpacing = px+"px"; }catch(e){} }
+
+function fitSize(c, lines, maxW, base, min){
+  let size = base;
+  while(size > min){
+    c.font = '900 '+size+'px "Noto Sans JP", sans-serif';
+    let wide = 0;
+    for(const l of lines) wide = Math.max(wide, c.measureText(l).width);
+    if(wide <= maxW) break;
+    size -= 2;
+  }
+  return size;
+}
+
+function wrapText(c, text, maxW){
+  if(!text) return [];
+  const out = []; let line = "";
+  for(const ch of text){
+    const t = line + ch;
+    if(c.measureText(t).width > maxW && line){ out.push(line); line = ch; }
+    else line = t;
+  }
+  if(line) out.push(line);
+  return out;
+}
+
+function rowsToText(rows){
+  return (rows||[]).map(r => (r.k||"") + "：" + (r.v||"")).join("\n");
+}
+function textToRows(t){
+  return String(t||"").split("\n").map(l=>l.trim()).filter(Boolean).map(l => {
+    const i = l.search(/[：:]/);
+    if(i < 0) return {k:l, v:""};
+    return {k: l.slice(0,i).trim(), v: l.slice(i+1).trim()};
+  });
+}
+
+function drawFooterRow(c, W, H, last){
+  const footH = 42;
+  const y = H - PAD - footH;
+  c.save();
+  c.shadowColor = "rgba(0,0,0,0.5)"; c.shadowBlur = 12;
+  c.globalAlpha = .85;
+  c.font = '500 32px "Noto Sans JP", sans-serif';
+  setLS(c, 2); c.fillStyle = "#FFFFFF"; c.textBaseline = "top";
+  c.fillText("@uznow_jp", PAD, y+6);
+  setLS(c, 0); c.globalAlpha = 1;
+  c.fillStyle = "#F2C14E"; c.textAlign = "right";
+  if(last){
+    const bw = 46, bh = 58, bx = W-PAD, by = y-12;
+    c.strokeStyle = "#F2C14E"; c.lineWidth = 7;
+    c.lineJoin = "round"; c.lineCap = "round";
+    c.beginPath();
+    c.moveTo(bx-bw, by); c.lineTo(bx, by); c.lineTo(bx, by+bh);
+    c.lineTo(bx-bw/2, by+bh-20); c.lineTo(bx-bw, by+bh); c.closePath();
+    c.stroke();
+  } else {
+    c.font = '900 52px "Noto Sans JP", sans-serif';
+    c.fillText("→", W-PAD, y-6);
+  }
+  c.textAlign = "left";
+  c.restore();
+}
+
+function drawTable(c, s, W, H, last){
+  const innerW = W - PAD*2;
+  const head = (s.head||"まとめ").split("／").map(x=>x.trim()).filter(Boolean);
+  const hs = fitSize(c, head, innerW, 64, 38);
+  const hLH = Math.round(hs*1.2);
+
+  let y = PAD + 104;
+  c.textBaseline = "top"; c.textAlign = "left";
+  c.save();
+  c.shadowColor = "rgba(0,0,0,0.5)"; c.shadowBlur = 16;
+  c.fillStyle = "#FFFFFF";
+  c.font = '900 ' + hs + 'px "Noto Sans JP", sans-serif';
+  for(const l of head){ c.fillText(l, PAD, y); y += hLH; }
+  c.restore();
+  y += 34;
+
+  const rows = (s.rows||[]).filter(r => r && (r.k || r.v));
+  const footTop = H - PAD - 42;
+  const avail = Math.max(120, footTop - 36 - y);
+  const n = Math.max(rows.length, 1);
+  const rowH = Math.min(108, Math.max(58, avail / n));
+
+  for(let i=0;i<rows.length;i++){
+    const k = String(rows[i].k||""), v = String(rows[i].v||"");
+    let ks = Math.min(40, Math.round(rowH*0.40));
+    let vs = Math.min(48, Math.round(rowH*0.48));
+    while(ks > 20){
+      c.font = '500 ' + ks + 'px "Noto Sans JP", sans-serif';
+      const kw = c.measureText(k).width;
+      c.font = '900 ' + vs + 'px "Noto Sans JP", sans-serif';
+      const vw = c.measureText(v).width;
+      if(kw + vw + 44 <= innerW) break;
+      ks -= 2; vs -= 2;
+    }
+    const ry = y + rowH*i, mid = ry + rowH/2;
+    c.textBaseline = "middle";
+    c.font = '500 ' + ks + 'px "Noto Sans JP", sans-serif';
+    c.fillStyle = "rgba(255,255,255,0.88)";
+    c.textAlign = "left"; c.fillText(k, PAD, mid);
+    c.font = '900 ' + vs + 'px "Noto Sans JP", sans-serif';
+    c.fillStyle = "#F2C14E";
+    c.textAlign = "right"; c.fillText(v, W-PAD, mid);
+    c.textAlign = "left";
+    c.strokeStyle = "rgba(242,193,78,0.28)"; c.lineWidth = 2;
+    c.beginPath(); c.moveTo(PAD, ry+rowH); c.lineTo(W-PAD, ry+rowH); c.stroke();
+  }
+  c.textBaseline = "top";
+  drawFooterRow(c, W, H, last);
+}
+
+function drawSlide(cv, s, idx){
+  const {W,H} = sizeOf();
+  cv.width = W; cv.height = H;
+  const c = cv.getContext("2d");
+  const innerW = W - PAD*2;
+  c.clearRect(0,0,W,H);
+
+  if(s.img && s.img.complete && s.img.naturalWidth){
+    const r = Math.max(W/s.img.naturalWidth, H/s.img.naturalHeight);
+    const dw = s.img.naturalWidth*r, dh = s.img.naturalHeight*r;
+    c.drawImage(s.img, (W-dw)*(s.px ?? 0.5), (H-dh)*(s.py ?? 0.5), dw, dh);
+  } else {
+    const bg = c.createLinearGradient(0,0,W,H);
+    bg.addColorStop(0,"#13485A"); bg.addColorStop(1,"#071F28");
+    c.fillStyle = bg; c.fillRect(0,0,W,H);
+    c.fillStyle = "rgba(234,243,245,.32)";
+    c.font = '500 34px "Noto Sans JP", sans-serif';
+    c.textAlign = "center";
+    c.fillText("写真を選んでください", W/2, H/2);
+    c.textAlign = "left";
+  }
+
+  if(s.type === "table"){
+    c.fillStyle = "rgba(8,42,54,0.88)"; c.fillRect(0,0,W,H);
+  } else {
+    const og = c.createLinearGradient(0,0,0,H);
+    og.addColorStop(0,"rgba(8,42,54,0.50)");
+    og.addColorStop(0.28,"rgba(8,42,54,0.06)");
+    og.addColorStop(0.58,"rgba(8,42,54,0.52)");
+    og.addColorStop(1,"rgba(8,42,54,0.93)");
+    c.fillStyle = og; c.fillRect(0,0,W,H);
+  }
+
+  const total = state.slides.length;
+  const first = idx === 0, last = idx === total-1;
+
+  c.save();
+  if(first || last){
+    c.font = '500 30px "Noto Sans JP", sans-serif';
+    setLS(c, 6);
+    c.fillStyle = "#F2C14E"; c.textBaseline = "top";
+    c.fillText(first ? themeOf().eyebrow : "UZ NOW", PAD, PAD);
+    setLS(c, 0);
+  } else {
+    const R = 36, cx = PAD+R, cy = PAD+R;
+    c.beginPath(); c.arc(cx, cy, R, 0, Math.PI*2);
+    c.fillStyle = "#F2C14E"; c.fill();
+    c.fillStyle = "#0E3B49";
+    c.font = '900 34px "Noto Sans JP", sans-serif';
+    c.textAlign = "center"; c.textBaseline = "middle";
+    c.fillText(String(idx), cx, cy+1);
+    c.textAlign = "left";
+  }
+  c.restore();
+
+  if(s.type === "table"){ drawTable(c, s, W, H, last); return; }
+
+  const head = (s.head||"").split("／").map(x=>x.trim()).filter(Boolean);
+  const headSize = head.length ? fitSize(c, head, innerW, 88, 52) : 0;
+  const headLH = Math.round(headSize*1.16);
+
+  c.font = '500 36px "Noto Sans JP", sans-serif';
+  const sub = wrapText(c, (s.sub||"").trim(), innerW);
+  const subLH = 54;
+
+  const brand = (state.brand||"").trim();
+  const brandH = brand ? 46 : 0;
+  const footH = 42;
+
+  const blockH = brandH + head.length*headLH
+    + (sub.length ? 20 + sub.length*subLH : 0) + 30 + footH;
+
+  let y = H - PAD - blockH;
+  c.textBaseline = "top";
+  c.save();
+  c.shadowColor = "rgba(0,0,0,0.62)"; c.shadowBlur = 20; c.shadowOffsetY = 3;
+
+  if(brand){
+    c.font = '700 30px "Noto Sans JP", sans-serif';
+    setLS(c, 5); c.fillStyle = "#F2C14E";
+    c.fillText(brand, PAD, y); setLS(c, 0);
+    y += brandH;
+  }
+
+  c.font = '900 '+headSize+'px "Noto Sans JP", sans-serif';
+  c.fillStyle = "#FFFFFF"; c.shadowBlur = 26; c.shadowOffsetY = 4;
+  for(const l of head){ c.fillText(l, PAD, y + (headLH-headSize)*0.42); y += headLH; }
+
+  if(sub.length){
+    y += 20;
+    c.font = '500 36px "Noto Sans JP", sans-serif';
+    c.fillStyle = "#F2C14E"; c.shadowBlur = 14; c.shadowOffsetY = 2;
+    for(const l of sub){ c.fillText(l, PAD, y + (subLH-36)*0.35); y += subLH; }
+  }
+  c.restore();
+
+  y = H - PAD - footH;
+  c.save();
+  c.shadowColor = "rgba(0,0,0,0.5)"; c.shadowBlur = 12;
+  c.globalAlpha = .85;
+  c.font = '500 32px "Noto Sans JP", sans-serif';
+  setLS(c, 2); c.fillStyle = "#FFFFFF"; c.textBaseline = "top";
+  c.fillText("@uznow_jp", PAD, y+6);
+  setLS(c, 0); c.globalAlpha = 1;
+
+  c.fillStyle = "#F2C14E"; c.textAlign = "right";
+  if(last){
+    const bw = 46, bh = 58, bx = W-PAD, by = y-12;
+    c.strokeStyle = "#F2C14E"; c.lineWidth = 7;
+    c.lineJoin = "round"; c.lineCap = "round";
+    c.beginPath();
+    c.moveTo(bx-bw, by); c.lineTo(bx, by); c.lineTo(bx, by+bh);
+    c.lineTo(bx-bw/2, by+bh-20); c.lineTo(bx-bw, by+bh); c.closePath();
+    c.stroke();
+  } else {
+    c.font = '900 52px "Noto Sans JP", sans-serif';
+    c.fillText("→", W-PAD, y-6);
+  }
+  c.textAlign = "left";
+  c.restore();
+}
+
+/* ================= 画面 ================= */
+
+function toast(msg){
+  const old = document.querySelector(".toast"); if(old) old.remove();
+  const el = document.createElement("div");
+  el.className = "toast"; el.textContent = msg;
+  el.setAttribute("role","status");
+  document.body.appendChild(el);
+  setTimeout(()=>el.remove(), 2800);
+}
+
+function chipRow(hostId, items, getKey, isOn, onPick){
+  const host = $(hostId); host.innerHTML = "";
+  for(const it of items){
+    const b = document.createElement("button");
+    b.className = "chip"; b.type = "button";
+    b.textContent = typeof it === "number" ? it + "枚" : it.n;
+    b.setAttribute("aria-pressed", String(isOn(it)));
+    b.onclick = () => { onPick(getKey(it)); renderChips(); renderSlides(); };
+    host.appendChild(b);
+  }
+}
+
+function renderChips(){
+  chipRow("themes", THEMES, t=>t.k, t=>state.theme===t.k, v=>state.theme=v);
+  chipRow("sizes",  SIZES,  s=>s.k, s=>state.size===s.k,  v=>state.size=v);
+  chipRow("counts", COUNTS, n=>n,   n=>state.count===n,   v=>state.count=v);
+}
+
+function slideCard(s, i){
+  const el = document.createElement("div");
+  el.className = "slide";
+
+  const h = document.createElement("h3");
+  const t = document.createElement("span");
+  t.textContent = i===0 ? "1枚目（表紙）"
+    : (i===state.slides.length-1 ? (i+1)+"枚目（最後）" : (i+1)+"枚目");
+  const del = document.createElement("em");
+  del.textContent = "削除";
+  del.onclick = ()=>{ state.slides.splice(i,1); renderSlides(); };
+  h.appendChild(t); h.appendChild(del);
+  el.appendChild(h);
+
+  const pick = document.createElement("label");
+  pick.className = "pick";
+  const bigCv = document.createElement("canvas");
+  const file = document.createElement("input");
+  file.type = "file"; file.accept = "image/*"; file.hidden = true;
+  file.onchange = () => {
+    const f = file.files && file.files[0]; if(!f) return;
+    loadInto(s, f, renderSlides);
+    file.value = "";
+  };
+  const pb = document.createElement("span");
+  pb.className = "pickbtn";
+  pb.textContent = s.img ? "写真を変える" : "この枚の写真を選ぶ";
+  pick.appendChild(bigCv); pick.appendChild(file); pick.appendChild(pb);
+  el.appendChild(pick);
+
+  const mkField = (labelText, value, placeholder, onInput, gap) => {
+    const l = document.createElement("label");
+    l.className = "field"; l.style.marginTop = gap || "12px";
+    const sp = document.createElement("span"); sp.textContent = labelText;
+    const inp = document.createElement("input");
+    inp.type = "text"; inp.value = value || ""; inp.placeholder = placeholder;
+    inp.oninput = () => { onInput(inp.value); redrawOne(i); };
+    l.appendChild(sp); l.appendChild(inp);
+    return l;
+  };
+  const kind = document.createElement("div");
+  kind.className = "row"; kind.style.marginTop = "12px";
+  [["photo","写真＋文字"],["table","まとめ表"]].forEach(function(p){
+    const b = document.createElement("button");
+    b.className = "chip"; b.type = "button"; b.textContent = p[1];
+    b.setAttribute("aria-pressed", String((s.type||"photo") === p[0]));
+    b.onclick = () => {
+      s.type = p[0];
+      if(p[0] === "table" && !s.rows) s.rows = [];
+      renderSlides();
+    };
+    kind.appendChild(b);
+  });
+  el.appendChild(kind);
+
+  el.appendChild(mkField("見出し（／で改行）", s.head,
+    (s.type==="table" ? "まとめ" : "世界遺産の中に／泊まれるホテル"), v=>s.head=v));
+
+  if(s.type === "table"){
+    const l = document.createElement("label");
+    l.className = "field"; l.style.marginTop = "8px";
+    const sp = document.createElement("span");
+    sp.textContent = "表の中身（1行に「項目：値」）";
+    const ta = document.createElement("textarea");
+    ta.style.minHeight = "150px";
+    ta.placeholder = "人口：3,902万人\n面積：日本の約1.2倍\n通貨：スム\n時差：4時間";
+    ta.value = rowsToText(s.rows);
+    ta.oninput = () => { s.rows = textToRows(ta.value); redrawOne(i); };
+    l.appendChild(sp); l.appendChild(ta);
+    el.appendChild(l);
+  } else {
+    el.appendChild(mkField("金色の補足", s.sub, "19世紀の神学校が、そのままホテルに", v=>s.sub=v, "8px"));
+  }
+
+  if(s.img && s.img.naturalWidth){
+    const sz = sizeOf();
+    const frameA = sz.W / sz.H;
+    const imgA = s.img.naturalWidth / s.img.naturalHeight;
+
+    const mkPos = (label, key) => {
+      const pos = document.createElement("label");
+      pos.className = "field"; pos.style.marginTop = "8px";
+      const sp = document.createElement("span"); sp.textContent = label;
+      const rg = document.createElement("input");
+      rg.type = "range"; rg.min = "0"; rg.max = "100";
+      rg.value = String(Math.round((s[key] ?? 0.5)*100));
+      rg.oninput = () => { s[key] = Number(rg.value)/100; redrawOne(i); };
+      pos.appendChild(sp); pos.appendChild(rg);
+      return pos;
+    };
+
+    if(imgA > frameA + 0.02){
+      el.appendChild(mkPos("写真の見せる位置（左右）", "px"));
+      const keep = Math.round(frameA / imgA * 100);
+      const note = document.createElement("div");
+      note.className = "hint";
+      note.textContent = "横長の写真です。いまのサイズだと幅の約" + keep + "%しか残りません。"
+        + (state.size === "feed" ? "サイズを「正方形 1:1」にすると切れる幅が減ります。" : "");
+      el.appendChild(note);
+    }
+    if(imgA < frameA - 0.02){
+      el.appendChild(mkPos("写真の見せる位置（上下）", "py"));
+    }
+  }
+
+  const act = document.createElement("div");
+  act.className = "row end"; act.style.marginTop = "10px";
+  const sv = document.createElement("button");
+  sv.className = "btn sm"; sv.textContent = "この1枚を保存";
+  sv.onclick = () => saveOne(i);
+  act.appendChild(sv);
+  el.appendChild(act);
+
+  s._canvases = [bigCv];
+  return el;
+}
+
+function loadInto(s, f, done){
+  const img = new Image();
+  img.onload = () => { s.img = img; if(done) done(); };
+  img.src = URL.createObjectURL(f);
+}
+
+function pickAll(input){
+  const files = Array.prototype.slice.call(input.files||[]);
+  if(!files.length) return;
+  let left = files.length;
+  files.forEach((f,i) => {
+    if(!state.slides[i]) state.slides[i] = {type:"photo", head:"", sub:"", rows:[], img:null, px:.5, py:.5};
+    loadInto(state.slides[i], f, () => { if(--left === 0) renderSlides(); });
+  });
+  input.value = "";
+  toast(files.length + "枚を順に入れました");
+}
+
+function redrawOne(i){
+  const s = state.slides[i];
+  if(!s || !s._canvases) return;
+  for(const cv of s._canvases) drawSlide(cv, s, i);
+  runChecks();
+}
+
+function renderSlides(){
+  const host = $("slides"); host.innerHTML = "";
+  const n = state.slides.length;
+  if(!n){
+    const p = document.createElement("div");
+    p.className = "hint";
+    p.textContent = "まだスライドがありません。上に必ず入れたい文言を書いて「文章を作る」を押してください。";
+    host.appendChild(p); runChecks(); return;
+  }
+  if(state.cur >= n) state.cur = n-1;
+  if(state.cur < 0) state.cur = 0;
+
+  const strip = document.createElement("div");
+  strip.className = "strip";
+  for(let i=0;i<n;i++){
+    const b = document.createElement("button");
+    b.type = "button"; b.textContent = String(i+1);
+    b.setAttribute("aria-current", String(i===state.cur));
+    b.setAttribute("aria-label", (i+1)+"枚目" + (state.slides[i].img ? "" : "（写真なし）"));
+    if(!state.slides[i].img) b.classList.add("nophoto");
+    b.onclick = () => { state.cur = i; renderSlides(); };
+    strip.appendChild(b);
+  }
+  host.appendChild(strip);
+
+  host.appendChild(slideCard(state.slides[state.cur], state.cur));
+
+  const pager = document.createElement("div");
+  pager.className = "pager";
+  const go = (d) => {
+    state.cur += d; renderSlides();
+    const top = $("slides").getBoundingClientRect().top + window.scrollY - 76;
+    window.scrollTo({top, behavior:"smooth"});
+  };
+  const prev = document.createElement("button");
+  prev.className = "btn ghost"; prev.textContent = "‹ 前";
+  prev.disabled = state.cur === 0; prev.onclick = ()=>go(-1);
+  const mid = document.createElement("span");
+  mid.className = "mini"; mid.textContent = (state.cur+1) + " / " + n;
+  const next = document.createElement("button");
+  next.className = "btn ghost"; next.textContent = "次 ›";
+  next.disabled = state.cur === n-1; next.onclick = ()=>go(1);
+  pager.appendChild(prev); pager.appendChild(mid); pager.appendChild(next);
+  host.appendChild(pager);
+
+  const draw = () => redrawOne(state.cur);
+  if(fontsReady) draw(); else setTimeout(draw, 60);
+  runChecks();
+}
+
+/* ================= 文章の自動生成 ================= */
+
+function head_(){
+  const must = ($("must").value||"").trim();
+  const t = themeOf();
+  return [
+"あなたは日本語でInstagramを運用する編集者です。ウズベキスタン情報アカウント @uznow_jp のカルーセル投稿を作ります。",
+"",
+"【テーマ】" + t.n,
+"",
+"【必ず入れたい文言】",
+must,
+"",
+"【絶対に守ること】",
+"1. 事実を創作しない。上の文言に書かれていない数字・固有名詞・年号・価格は一切出さない。情報が足りなければスライドを減らす。",
+"2. 上の文言はすべて、いずれかのスライドかキャプションに必ず入れる。",
+"3. すべて前向きな書き方にする。ただし誇張や断定（必ず・絶対・世界一）は使わない。",
+"4. 改行の直前に「、」「。」を置かない。",
+"5. 1文字だけの行を作らない。",
+"",
+"【画像の文字の形】",
+"・head は見出し。最大2行。1行あたり全角10文字以内。改行位置を全角スラッシュ ／ で示す。",
+"・sub は見出しの下に入る金色の1行。全角24文字以内。体言止めか「です・ます」。",
+"・1枚目は読み手が思わず止まる言葉にする。",
+"・最後の1枚は、保存とフォローをうながす内容にする。",
+"",
+"【キャプション】",
+"・冒頭1行で投稿の中身がわかるようにする。絵文字は1つまで。",
+"・40文字くらいで改行して読みやすくする。",
+"・必ず入れたい文言の数字や固有名詞は、ここにもまとめて書く。",
+"・最後に「保存して」をうながす一文を入れる。",
+"・ハッシュタグはキャプション本文に含めない。",
+"",
+"【ハッシュタグ】日本語か英語で4つ。#は付けない。",
+"",
+"【出力】次の形のJSONだけを返す。説明文は書かない。",
+'{"slides":[{"head":"◯◯／◯◯","sub":"◯◯"}],"caption":"...","tags":["...","...","...","..."]}',
+"",
+"【まとめ表】",
+"・保存されやすくするため、最後から2枚目に「まとめ表」を1枚入れる。",
+'・その1枚だけは {"type":"table","head":"まとめ","rows":[{"k":"項目","v":"値"}]} の形にする。sub は書かない。',
+"・rows は4〜7行。必ず入れたい文言の数字と固有名詞を、ここに集めて並べる。",
+"・k は全角6文字以内、v は全角14文字以内。",
+  ].join("\n");
+}
+
+function prompt_(){
+  return head_() + "\nslides はちょうど " + state.count + " 枚。";
+}
+
+function revisePrompt_(order){
+  const now = JSON.stringify({
+    slides: state.slides.map(s => s.type === "table"
+      ? {type:"table", head:s.head||"", rows:s.rows||[]}
+      : {head:s.head||"", sub:s.sub||""}),
+    caption: $("caption").value || "",
+    tags: state.tags.slice(),
+  });
+  return head_() + [
+"",
+"【いまの原稿】",
+ now,
+"",
+"【直してほしいところ】",
+ order,
+"",
+"指示されたところだけを直す。言われていない文言は一字も変えない。枚数も指示がなければ変えない。",
+"出力は上と同じ形のJSONだけ。",
+  ].join("\n");
+}
+
+async function ask(btnId, working, done, promptText){
+  if(busy) return;
+  if(!sample){ toast("この画面では自動生成が使えません"); return; }
+  busy = true;
+  const btn = $(btnId);
+  const label = btn.textContent;
+  btn.disabled = true;
+  btn.innerHTML = '<span class="spin"></span>' + working;
+
+  try{
+    const out = await sample.json(promptText, {modelTier:"default"});
+    const slides = Array.isArray(out && out.slides) ? out.slides : [];
+    if(!slides.length) throw new Error("empty");
+
+    const old = state.slides;
+    state.slides = slides.map((s,i) => ({
+      type: s.type === "table" ? "table" : "photo",
+      head: String(s.head||"").slice(0,60),
+      sub:  String(s.sub||"").slice(0,80),
+      rows: Array.isArray(s.rows)
+        ? s.rows.slice(0,8).map(r => ({
+            k: String((r && r.k) || "").slice(0,20),
+            v: String((r && r.v) || "").slice(0,30),
+          }))
+        : [],
+      img:  old[i] ? old[i].img : null,
+      px:   old[i] ? old[i].px : 0.5,
+      py:   old[i] ? old[i].py : 0.5,
+    }));
+    if(out.caption) $("caption").value = String(out.caption);
+    if(Array.isArray(out.tags)) state.tags = out.tags.map(x=>String(x).replace(/^#/,"")).slice(0,4);
+
+    const note = $("slidenote");
+    if(note) note.textContent = "写真をここで選んでください。文言を直したいときは、上の「直したいところ」に書くか、下の欄を書き換えてください。";
+    renderTags(); renderSlides();
+    toast(done(state.slides.length));
+  }catch(e){
+    const code = e && e.code;
+    if(code === "not_granted") toast("自動生成が許可されていません");
+    else if(code === "rate_limited") toast("混み合っています。少し待ってください");
+    else toast("うまくいきませんでした。もう一度試してください");
+  } finally {
+    busy = false;
+    btn.disabled = false;
+    btn.textContent = label;
+  }
+}
+
+function generate(){
+  const must = ($("must").value||"").trim();
+  if(!must){ toast("必ず入れたい文言を書いてください"); return; }
+  return ask("gen", "作っています", n => n + "枚つくりました", prompt_());
+}
+
+function revise(){
+  const order = ($("order").value||"").trim();
+  if(!order){ toast("直したいところを書いてください"); return; }
+  if(!state.slides.length){ toast("先に文章を作ってください"); return; }
+  return ask("fix", "直しています", () => "直しました", revisePrompt_(order));
+}
+
+/* ================= 保存 ================= */
+
+const canvasBlob = (cv) => new Promise(res => cv.toBlob(res, "image/png"));
+
+function exportCanvas(i){
+  const cv = document.createElement("canvas");
+  drawSlide(cv, state.slides[i], i);
+  return cv;
+}
+
+function fileBase(){
+  const d = new Date(), p = n => String(n).padStart(2,"0");
+  return "" + d.getFullYear() + p(d.getMonth()+1) + p(d.getDate()) + "_" + themeOf().k;
+}
+
+async function saveOne(i){
+  if(!downloads){ toast("この画面では保存できません"); return; }
+  try{
+    const blob = await canvasBlob(exportCanvas(i));
+    await downloads.save({filename: fileBase()+"_"+(i+1)+".png", data: blob});
+    toast((i+1)+"枚目を保存しました");
+  }catch(e){
+    if(e && e.code === "declined") return;
+    toast("保存できませんでした");
+  }
+}
+
+async function saveZip(){
+  if(!downloads){ toast("この画面では保存できません"); return; }
+  if(!state.slides.length){ toast("スライドがありません"); return; }
+  if(typeof JSZip === "undefined"){ toast("ZIPが使えません。1枚ずつ保存してください"); return; }
+  try{
+    const zip = new JSZip();
+    for(let i=0;i<state.slides.length;i++){
+      zip.file(fileBase()+"_"+(i+1)+".png", await canvasBlob(exportCanvas(i)));
+    }
+    const out = await zip.generateAsync({type:"blob"});
+    await downloads.save({filename: fileBase()+".zip", data: out});
+    toast("ZIPを保存しました");
+  }catch(e){
+    if(e && e.code === "declined") return;
+    toast("保存できませんでした");
+  }
+}
+
+/* ================= キャプション ================= */
+
+function renderTags(){
+  const host = $("tags"); host.innerHTML = "";
+  const lock = document.createElement("div");
+  lock.className = "tag lock"; lock.textContent = "#"+LOCKED_TAG;
+  host.appendChild(lock);
+  state.tags.forEach((t,i) => {
+    const el = document.createElement("div");
+    el.className = "tag";
+    el.appendChild(document.createTextNode("#"+t));
+    const b = document.createElement("button");
+    b.type = "button"; b.textContent = "×";
+    b.setAttribute("aria-label", t+" を外す");
+    b.onclick = ()=>{ state.tags.splice(i,1); renderTags(); };
+    el.appendChild(b);
+    host.appendChild(el);
+  });
+  runChecks();
+}
+
+function fullCaption(){
+  const tags = ["#"+LOCKED_TAG].concat(state.tags.map(t=>"#"+t)).join(" ");
+  return ($("caption").value||"").trimEnd() + "\n\n" + tags;
+}
+
+function runChecks(){
+  const host = $("check"); if(!host) return;
+  const txt = $("caption").value || "";
+  const lines = txt.split("\n");
+  const items = [];
+
+  const bad = lines.filter((l,i)=> i<lines.length-1 && /[、。]$/.test(l.trim()));
+  items.push(bad.length
+    ? {ok:false,t:"改行の直前に「、」「。」がある行が "+bad.length+" 行あります"}
+    : {ok:true,t:"改行の直前の「、」「。」なし"});
+
+  const lonely = lines.filter(l => l.trim().length === 1);
+  items.push(lonely.length
+    ? {ok:false,t:"1文字だけの行が "+lonely.length+" 行あります"}
+    : {ok:true,t:"1文字だけの行なし"});
+
+  const n = state.tags.length + 1;
+  items.push(n <= 5
+    ? {ok:true,t:"ハッシュタグ "+n+"個（#"+LOCKED_TAG+" 固定を含む）"}
+    : {ok:false,t:"ハッシュタグが "+n+"個。5個までです"});
+
+  items.push(/保存/.test(txt)
+    ? {ok:true,t:"保存をうながす一言あり"}
+    : {ok:false,t:"「保存して」の一言がありません"});
+
+  const must = ($("must").value||"").split("\n").map(x=>x.trim()).filter(Boolean);
+  const all = txt + state.slides.map(s=>(s.head||"")+(s.sub||"")).join("");
+  const norm = (x) => x.replace(/[\s　・／/、。]/g,"").toLowerCase();
+  const missing = must.filter(m => !norm(all).includes(norm(m)) );
+  items.push(missing.length
+    ? {ok:false,t:"入っていない文言が "+missing.length+" 件：" + missing.slice(0,2).join(" ／ ")}
+    : {ok:true,t:"必ず入れたい文言はすべて入っています"});
+
+  host.innerHTML = "";
+  for(const it of items){
+    const d = document.createElement("div");
+    d.className = it.ok ? "ok" : "ng";
+    const ic = document.createElement("span");
+    ic.className = "ic"; ic.textContent = it.ok ? "✓" : "！";
+    const sp = document.createElement("span"); sp.textContent = it.t;
+    d.appendChild(ic); d.appendChild(sp);
+    host.appendChild(d);
+  }
+}
+
+async function copyCaption(){
+  try{ await navigator.clipboard.writeText(fullCaption()); toast("コピーしました"); }
+  catch(e){ const ta = $("caption"); ta.focus(); ta.select(); toast("コピーできません。本文を選択しました"); }
+}
+
+/* ================= 下書き ================= */
+
+function snapshot(){
+  return {
+    theme:state.theme, size:state.size, count:state.count, brand:state.brand,
+    must:$("must").value, caption:$("caption").value, tags:state.tags.slice(),
+    slides:state.slides.map(s=>({type:s.type||"photo", head:s.head||"", sub:s.sub||"", rows:s.rows||[], px:s.px ?? 0.5, py:s.py ?? 0.5})),
+    name:($("draftname").value||"").trim() || "名前なし",
+    at:Date.now(),
+  };
+}
+
+function applyDraft(d){
+  state.theme = d.theme||"stay"; state.size = d.size||"feed";
+  state.count = d.count||7; state.brand = d.brand||"";
+  state.tags = Array.isArray(d.tags) ? d.tags.slice(0,4) : [];
+  state.slides = (d.slides||[]).map(s=>({type:s.type||"photo", head:s.head, sub:s.sub, rows:s.rows||[], px:s.px ?? 0.5, py:s.py ?? 0.5, img:null}));
+  $("must").value = d.must||""; $("caption").value = d.caption||"";
+  $("brandline").value = state.brand; $("draftname").value = d.name||"";
+  renderChips(); renderTags(); renderSlides();
+  $("stat").textContent = "読み込み：" + (d.name||"下書き");
+}
+
+async function listDrafts(){
+  const host = $("draftlist"); host.innerHTML = "";
+  if(!db){
+    const p = document.createElement("div");
+    p.className = "hint"; p.textContent = "この画面では下書きを保存できません。";
+    host.appendChild(p); return;
+  }
+  let docs = [];
+  try{
+    const snap = await db.collection("drafts").orderBy("at","desc").limit(20).get();
+    docs = snap.docs ? snap.docs.map(d => Object.assign({id:d.id}, d.data())) : [];
+  }catch(e){ docs = []; }
+  if(!docs.length){
+    const p = document.createElement("div");
+    p.className = "hint"; p.textContent = "保存した下書きはまだありません。";
+    host.appendChild(p); return;
+  }
+  for(const d of docs){
+    const el = document.createElement("div"); el.className = "draft";
+    const sp = document.createElement("span");
+    const when = d.at ? new Date(d.at) : null;
+    sp.textContent = (d.name||"名前なし") + (when ? "　"+(when.getMonth()+1)+"/"+when.getDate() : "");
+    const r = document.createElement("div"); r.className = "row";
+    const load = document.createElement("button");
+    load.className = "btn ghost sm"; load.textContent = "開く";
+    load.onclick = ()=>applyDraft(d);
+    const del = document.createElement("button");
+    del.className = "btn ghost sm"; del.textContent = "削除";
+    del.onclick = async ()=>{ try{ await db.doc("drafts/"+d.id).delete(); }catch(e){} listDrafts(); };
+    r.appendChild(load); r.appendChild(del);
+    el.appendChild(sp); el.appendChild(r);
+    host.appendChild(el);
+  }
+}
+
+async function saveDraft(){
+  if(!db){ toast("この画面では保存できません"); return; }
+  const d = snapshot();
+  const id = state.draftId || ("d"+Date.now());
+  try{
+    await db.doc("drafts/"+id).set(d);
+    $("stat").textContent = "保存：" + d.name;
+    toast("下書きを保存しました"); listDrafts();
+  }catch(e){ toast("保存できませんでした"); }
+}
+
+/* ================= 起動 ================= */
+
+function wire(){
+  $("gen").onclick = generate;
+  $("fix").onclick = revise;
+  $("pickall").onchange = e => pickAll(e.target);
+  $("addslide").onclick = ()=>{
+    state.slides.splice(state.cur+1, 0, {type:"photo",head:"",sub:"",rows:[],img:null,px:.5,py:.5});
+    state.cur = Math.min(state.cur+1, state.slides.length-1);
+    renderSlides();
+  };
+  $("zip").onclick = saveZip;
+  $("copycap").onclick = copyCaption;
+  $("savedraft").onclick = saveDraft;
+  $("brandline").oninput = e => { state.brand = e.target.value; state.slides.forEach((s,i)=>redrawOne(i)); };
+  $("caption").oninput = runChecks;
+  $("must").oninput = runChecks;
+  $("newtag").onkeydown = e => {
+    if(e.key !== "Enter") return;
+    e.preventDefault();
+    const v = e.target.value.replace(/^#/,"").trim();
+    if(!v) return;
+    if(state.tags.length >= 4){ toast("ハッシュタグは5つまでです"); return; }
+    state.tags.push(v); e.target.value = ""; renderTags();
+  };
+}
+
+renderChips(); renderTags(); wire(); renderSlides();
+
+if(document.fonts && document.fonts.load){
+  Promise.all([
+    document.fonts.load('900 88px "Noto Sans JP"'),
+    document.fonts.load('700 30px "Noto Sans JP"'),
+    document.fonts.load('500 36px "Noto Sans JP"'),
+  ]).catch(()=>{}).then(()=>{
+    fontsReady = true;
+    state.slides.forEach((s,i)=>redrawOne(i));
+  });
+} else { fontsReady = true; }
+
+(async () => {
+  try{ downloads = await window.claude?.use?.("downloads"); }catch(e){ downloads = null; }
+  $("savehint").textContent = downloads
+    ? "スマホは1枚ずつ「この1枚を保存」が確実です。パソコンならZIPが1回で済みます。"
+    : "この画面では保存できません。claude.ai で開いてください。";
+  $("zip").disabled = !downloads;
+})();
+
+(async () => {
+  try{ sample = await window.claude?.use?.("sample"); }catch(e){ sample = null; }
+  if(!sample){
+    $("gen").disabled = true;
+    $("fix").disabled = true;
+    $("genhint").textContent = "この画面では自動生成が使えません。claude.ai で開いてください。";
+    $("fixhint").textContent = "この画面では自動生成が使えません。";
+  }
+})();
+
+(async () => {
+  try{ db = await window.claude?.use?.("db"); }catch(e){ db = null; }
+  listDrafts();
+})();
+</script>
+
+</body></html>

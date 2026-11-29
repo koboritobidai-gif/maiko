@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="crossorigin" />
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700;900&family=Zen+Maru+Gothic:wght@700;900&display=swap" rel="stylesheet" />
+<style>
+  doc-page:not(:defined){visibility:hidden}
+  body{margin:0}
+  a{color:#0F6E88}
+  a:hover{color:#0F4A5F}
+</style>
+<script src="./image-slot.js"></script>
+<script src="./doc-page.js"></script>
+</helmet>
+
+<doc-page width="1080px" height="1350px">
+
+<!-- ========== 01 ウズベキスタンってココです（6枚） ========== -->
+<section class="page" data-screen-label="01-1 表紙" style="position:relative;overflow:hidden;background:#0F4A5F;font-family:'Zen Kaku Gothic New',sans-serif">
+  <div style="position:absolute;inset:0"><image-slot id="p01cov" src="images/tashkent-aerial.jpeg" src="assets/tashkent-lake.jpeg" shape="rect" placeholder="サマルカンド・レギスタン広場の全景写真"></image-slot></div>
+  <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,74,95,.72) 0%,rgba(15,74,95,.30) 40%,rgba(10,54,70,.94) 100%);pointer-events:none"></div>
+  <div style="position:absolute;inset:0;padding:64px 60px;display:flex;flex-direction:column;justify-content:space-between;pointer-events:none">
+    <div style="display:flex;align-items:center;gap:18px">
+      <div style="background:#EFB73C;color:#0F4A5F;font-family:'Zen Maru Gothic',sans-serif;font-weight:900;font-size:40px;width:84px;height:84px;border-radius:50%;display:flex;align-items:center;justify-content:center">01</div>
+      <div style="color:#EFB73C;font-size:30px;font-weight:900;letter-spacing:.16em">UZBEKISTAN NOW</div>
+    </div>
+    <div>
+      <h1 style="margin:0;font-size:116px;font-weight:900;line-height:1.08;letter-spacing:-.045em;color:#fff;text-shadow:0 6px 30px rgba(0,0,0,.45)">ウズベキスタン<br />ってココです</h1>
+      <p style="margin:26px 0 0;font-size:38px;font-weight:700;line-height:1.5;color:#DCE8EC">中央アジアの真ん中にある国。<br />まずは場所から知ってください。</p>
+      <div style="margin-top:32px;display:inline-block;background:#EFB73C;color:#0F4A5F;font-size:32px;font-weight:900;padding:16px 32px;border-radius:999px">{{ cta }}</div>
+    </div>
+  </div>
+</section>
+
+<section class="page" data-screen-label="01-2 地図" style="display:flex;flex-direction:column;gap:28px;padding:56px 60px 44px;background:#F3F1EB;overflow:hidden;font-family:'Zen Kaku Gothic New',sans-serif;color:#0F4A5F">
+  <div style="background:#EFB73C;border-radius:8px;padding:16px 28px;font-size:56px;font-weight:900;line-height:1.15;letter-spacing:-.03em;text-align:center">中央アジアの真ん中</div>
+  <div style="position:relative;flex:1;min-height:420px;border-radius:14px;overflow:hidden;border:6px solid #fff;box-shadow:0 10px 28px rgba(15,74,95,.14)"><image-slot id="p01map" shape="rect" placeholder="中央アジアの地図（ウズベキスタンの位置を強調）"></image-slot></div>
+  <p style="margin:0;font-size:35px;line-height:1.65;font-weight:500;text-wrap:pretty">トルコ系の言葉を話す、シルクロードの国。日本ではまだ知られていませんが、いま世界が注目しています。</p>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:18px">
+    <div style="background:#fff;border-radius:14px;padding:22px 26px"><div style="font-size:26px;font-weight:700;color:#7B8A90">首都</div><div style="font-family:'Zen Maru Gothic',sans-serif;font-size:50px;font-weight:900;color:#0F6E88;line-height:1.2">タシケント</div></div>
+    <div style="background:#fff;border-radius:14px;padding:22px 26px"><div style="font-size:26px;font-weight:700;color:#7B8A90">面積</div><div style="font-family:'Zen Maru Gothic',sans-serif;font-size:50px;font-weight:900;color:#0F6E88;line-height:1.2">日本の約1.2倍</div></div>
+  </div>
+  <div style="display:flex;justify-content:space-between;align-items:center;font-size:24px;font-weight:700;color:#9AA8AE"><span>{{ handle }}</span><span>2 / 6</span></div>
+</section>
+
+<section class="page" data-screen-label="01-3 5カ国に囲まれた" style="display:flex;flex-direction:column;gap:26px;padding:56px 60px 44px;background:#F3F1EB;overflow:hidden;font-family:'Zen Kaku Gothic New',sans-serif;color:#0F4A5F">
+  <div style="background:#EFB73C;border-radius:8px;padding:16px 28px;font-size:56px;font-weight:900;line-height:1.15;letter-spacing:-.03em;text-align:center">世界で2カ国だけの国</div>
+  <div style="background:#0F4A5F;border-radius:18px;padding:48px 40px;text-align:center">
+    <div style="font-size:32px;font-weight:700;color:#EFB73C;letter-spacing:.1em">DOUBLY LANDLOCKED</div>
+    <div style="font-family:'Zen Maru Gothic',sans-serif;font-size:96px;font-weight:900;color:#fff;line-height:1.15;margin-top:10px">二重内陸国</div>
+    <p style="margin:20px 0 0;font-size:32px;line-height:1.6;color:#CFE3E9;font-weight:500">海に出るまで<b style="color:#EFB73C">2カ国以上</b>またぐ国。<br />世界でウズベキスタンとリヒテンシュタインだけ。</p>
+  </div>
+  <p style="margin:0;font-size:35px;line-height:1.65;font-weight:500;text-wrap:pretty">物流は陸路と空路が主役。だからこそ、周辺国をつなぐ<b style="color:#C0552F">中継地としての価値</b>がいま見直されています。</p>
+  <div style="position:relative;flex:1;min-height:260px;border-radius:14px;overflow:hidden;border:6px solid #fff;box-shadow:0 10px 28px rgba(15,74,95,.14)"><image-slot id="p01b" shape="rect" placeholder="国境地帯の風景や鉄道・物流の写真"></image-slot></div>
+  <div style="display:flex;justify-content:space-between;align-items:center;font-size:24px;font-weight:700;color:#9AA8AE"><span>{{ handle }}</span><span>3 / 6</span></div>
+</section>
+
+<section class="page" data-screen-label="01-4 直行便" style="display:flex;flex-direction:column;gap:28px;padding:56px 60px 44px;background:#F3F1EB;overflow:hidden;font-family:'Zen Kaku Gothic New',sans-serif;color:#0F4A5F">
+  <div style="background:#2E9BB5;border-radius:8px;padding:16px 28px;font-size:56px;font-weight:900;line-height:1.15;letter-spacing:-.03em;text-align:center;color:#fff">成田から直行便で9時間</div>
+  <div style="background:#0F4A5F;border-radius:18px;padding:48px 40px;text-align:center">
+    <div style="display:flex;flex-direction:column;gap:22px;text-align:left">
+      <div>
+        <div style="font-size:30px;font-weight:700;color:#EFB73C;letter-spacing:.08em">NARITA → TASHKENT</div>
+        <div style="font-family:'Zen Maru Gothic',sans-serif;font-size:88px;font-weight:900;color:#fff;line-height:1.1">9時間</div>
+      </div>
+      <div style="height:2px;background:rgba(255,255,255,.22)"></div>
+      <div>
+        <div style="font-size:30px;font-weight:700;color:#EFB73C;letter-spacing:.08em">NARITA ← TASHKENT</div>
+        <div style="font-family:'Zen Maru Gothic',sans-serif;font-size:88px;font-weight:900;color:#fff;line-height:1.1">7時間半</div>
+      </div>
+    </div>
+  </div>
+  <div style="display:flex;flex-direction:column;gap:15px;flex:1;justify-content:space-evenly">
+    <div style="background:#fff;border-radius:14px;padding:24px 30px;display:flex;align-items:center;gap:24px"><div style="font-size:28px;font-weight:900;color:#7B8A90;width:150px;flex:none">時差</div><div style="font-family:'Zen Maru Gothic',sans-serif;font-size:48px;font-weight:900;color:#0F6E88">日本 −4時間</div></div>
+    <div style="background:#fff;border-radius:14px;padding:24px 30px;display:flex;align-items:center;gap:24px"><div style="font-size:28px;font-weight:900;color:#7B8A90;width:150px;flex:none">気候</div><div style="font-size:32px;font-weight:700;line-height:1.45">乾燥した大陸性。春と秋が過ごしやすい</div></div>
+  </div>
+  <p style="margin:0;font-size:28px;line-height:1.55;font-weight:500;color:#6E7A80">※飛行時間は便・季節により変動します。帰りは偏西風の影響で短くなります。</p>
+  <div style="display:flex;justify-content:space-between;align-items:center;font-size:24px;font-weight:700;color:#9AA8AE"><span>{{ handle }}</span><span>4 / 6</span></div>
+</section>
+
+<section class="page" data-screen-label="01-5 タシケント" style="display:flex;flex-direction:column;gap:26px;padding:56px 60px 44px;background:#F3F1EB;overflow:hidden;font-family:'Zen Kaku Gothic New',sans-serif;color:#0F4A5F">
+  <div style="background:#EFB73C;border-radius:8px;padding:16px 28px;font-size:56px;font-weight:900;line-height:1.15;letter-spacing:-.03em;text-align:center">首都タシケントの街並み</div>
+  <div style="position:relative;flex:1;min-height:520px;border-radius:14px;overflow:hidden;border:6px solid #fff;box-shadow:0 10px 28px rgba(15,74,95,.14)"><image-slot id="p01tash" src="images/skyline-pool.jpeg" shape="rect" placeholder="タシケントの街並み・大通りや新しいビル群の写真"></image-slot></div>
+  <p style="margin:0;font-size:35px;line-height:1.65;font-weight:500;text-wrap:pretty">広い道路、緑の多い公園、そして建設中の高層ビル。旧ソ連時代の面影と、これから作られる街が同時にあります。</p>
+  <div style="background:#fff;border-radius:14px;padding:24px 30px"><div style="font-size:27px;font-weight:900;color:#C0552F">ひとことメモ</div><div style="margin-top:6px;font-size:31px;font-weight:500;line-height:1.55">地下鉄は駅ごとに装飾が違う「地下美術館」。撮影も可能です。</div></div>
+  <div style="display:flex;justify-content:space-between;align-items:center;font-size:24px;font-weight:700;color:#9AA8AE"><span>{{ handle }}</span><span>5 / 6</span></div>
+</section>
+
+<section class="page" data-screen-label="01-6 ビザ不要" style="display:flex;flex-direction:column;gap:28px;padding:56px 60px 44px;background:#F3F1EB;overflow:hidden;font-family:'Zen Kaku Gothic New',sans-serif;color:#0F4A5F">
+  <div style="background:#2E9BB5;border-radius:8px;padding:16px 28px;font-size:56px;font-weight:900;line-height:1.15;letter-spacing:-.03em;text-align:center;color:#fff">しかも、ビザ不要</div>
+  <div style="background:#0F4A5F;border-radius:18px;padding:56px 40px;text-align:center;flex:1;display:flex;flex-direction:column;justify-content:center">
+    <div style="font-size:32px;font-weight:700;color:#EFB73C;letter-spacing:.08em">日本パスポートなら</div>
+    <div style="font-family:'Zen Maru Gothic',sans-serif;font-size:104px;font-weight:900;color:#fff;line-height:1.12;margin-top:8px">ビザ不要</div>
+    <div style="margin-top:14px;font-size:33px;font-weight:700;color:#CFE3E9">観光目的・30日以内の滞在</div>
+  </div>
+  <p style="margin:0;font-size:33px;line-height:1.6;font-weight:500;text-wrap:pretty">思い立ったら、パスポートだけで飛べる国。次回はこのビザの話をもう少し詳しく。</p>
+  <div style="background:#EFB73C;border-radius:16px;padding:30px 36px;text-align:center"><div style="font-size:40px;font-weight:900;line-height:1.35">次回「日本人はビザ不要って知ってた？」</div><div style="margin-top:8px;font-size:30px;font-weight:700">{{ cta }}</div></div>
+  <div style="display:flex;justify-content:space-between;align-items:center;font-size:24px;font-weight:700;color:#9AA8AE"><span>{{ handle }}</span><span>6 / 6</span></div>
+</section>
+
+<!-- ========== 02 日本人はビザ不要って知ってた？（6枚） ========== -->
+<section class="page" data-screen-label="02-1 表紙" style="position:relative;overflow:hidden;background:#0F4A5F;font-family:'Zen Kaku Gothic New',sans-serif">
+  <div style="position:absolute;inset:0"><image-slot id="p02cov" src="images/jw-marriott.jpeg" src="assets/marriott-giraffe.jpeg" shape="rect" placeholder="パスポートと搭乗券、空港のカウンターの写真"></image-slot></div>
+  <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,74,95,.72) 0%,rgba(15,74,95,.30) 40%,rgba(10,54,70,.94) 100%);pointer-events:none"></div>
+  <div style="position:absolute;inset:0;padding:64px 60px;display:flex;flex-direction:column;justify-content:space-between;pointer-events:none">
+    <div style="display:flex;align-items:center;gap:18px">
+      <div style="background:#EFB73C;color:#0F4A5F;font-family:'Zen Maru Gothic',sans-serif;font-weight:900;font-size:40px;width:84px;height:84px;border-radius:50%;display:flex;align-items:center;justify-content:center">02</div>
+      <div style="color:#EFB73C;font-size:30px;font-weight:900;letter-spacing:.16em">UZBEKISTAN NOW</div>
+    </div>
+    <div>
+      <h1 style="margin:0;font-size:104px;font-weight:900;line-height:1.1;letter-spacing:-.045em;color:#fff;text-shadow:0 6px 30px rgba(0,0,0,.45)">日本人はビザ不要<br />って知ってた？</h1>
+      <p style="margin:26px 0 0;font-size:38px;font-weight:700;line-height:1.5;color:#DCE8EC">必要なのはパスポートだけ。<br />便と航空券の話まで。</p>
+      <div style="margin-top:32px;display:inline-block;background:#EFB73C;color:#0F4A5F;font-size:32px;font-weight:900;padding:16px 32px;border-radius:999px">{{ cta }}</div>
+    </div>
+  </div>
+</section>
+
+<section class="page" data-screen-label="02-2 30日ビザなし" style="display:flex;flex-direction:column;gap:28px;padding:56px 60px 44px;background:#F3F1EB;overflow:hidden;font-family:'Zen Kaku Gothic New',sans-serif;color:#0F4A5F">
+  <div style="background:#EFB73C;border-radius:8px;padding:16px 28px;font-size:56px;font-weight:900;line-height:1.15;letter-spacing:-.03em;text-align:center">30日以内はビザなし</div>
+  <div style="background:#0F4A5F;border-radius:18px;padding:52px 40px;text-align:center">
+    <div style="font-size:30px;font-weight:700;color:#EFB73C;letter-spacing:.08em">VISA FREE</div>
+    <div style="font-family:'Zen Maru Gothic',sans-serif;font-size:96px;font-weight:900;color:#fff;line-height:1.12;margin-top:6px">30日間</div>
+    <div style="margin-top:12px;font-size:32px;font-weight:700;color:#CFE3E9">観光目的の滞在なら申請いらず</div>
+  </div>
+  <div style="position:relative;flex:1;min-height:300px;border-radius:14px;overflow:hidden;border:6px solid #fff;box-shadow:0 10px 28px rgba(15,74,95,.14)"><image-slot id="p02a" shape="rect" placeholder="タシケント空港の到着ロビーやイミグレーションの写真"></image-slot></div>
+  <p style="margin:0;font-size:33px;line-height:1.6;font-weight:500;text-wrap:pretty">2018年以降、日本人を含む多くの国に対してビザが免除されました。<b style="color:#C0552F">観光を国の成長戦略に据えた</b>結果です。</p>
+  <p style="margin:0;font-size:27px;line-height:1.5;font-weight:500;color:#6E7A80">※制度は変更されることがあります。渡航前に大使館・外務省の最新情報をご確認ください。</p>
+  <div style="display:flex;justify-content:space-between;align-items:center;font-size:24px;font-weight:700;color:#9AA8AE"><span>{{ handle }}</span><span>2 / 6</span></div>
+</section>
+
+<section class="page" data-screen-label="02-3 持ち物" style="display:flex;flex-direction:column;gap:26px;padding:56px 60px 44px;background:#F3F1EB;overflow:hidden;font-family:'Zen Kaku Gothic New',sans-serif;color:#0F4A5F">
+  <div style="background:#2E9BB5;border-radius:8px;padding:16px 28px;font-size:56px;font-weight:900;line-height:1.15;letter-spacing:-.03em;text-align:center;color:#fff">必要なのはパスポートだけ</div>
+  <div style="display:flex;flex-direction:column;gap:16px;flex:1;justify-content:space-evenly">
+    <div style="background:#fff;border-radius:14px;padding:28px 32px;display:flex;gap:24px;align-items:baseline"><div style="font-size:32px;font-weight:900;color:#2E9BB5;flex:none">✓</div><div><div style="font-size:40px;font-weight:900;line-height:1.2">パスポート</div><div style="margin-top:4px;font-size:30px;font-weight:500;line-height:1.5">残存期間には余裕をもたせておくと安心です。</div></div></div>
+    <div style="background:#fff;border-radius:14px;padding:28px 32px;display:flex;gap:24px;align-items:baseline"><div style="font-size:32px;font-weight:900;color:#2E9BB5;flex:none">✓</div><div><div style="font-size:40px;font-weight:900;line-height:1.2">帰りの航空券</div><div style="margin-top:4px;font-size:30px;font-weight:500;line-height:1.5">滞在先とあわせて、聞かれることがあります。</div></div></div>
+    <div style="background:#fff;border-radius:14px;padding:28px 32px;display:flex;gap:24px;align-items:baseline"><div style="font-size:32px;font-weight:900;color:#C0552F;flex:none">！</div><div><div style="font-size:40px;font-weight:900;line-height:1.2">宿泊登録の控え</div><div style="margin-top:4px;font-size:30px;font-weight:500;line-height:1.5">ホテルで渡される紙は出国まで保管を。</div></div></div>
+  </div>
+  <div style="background:#0F4A5F;border-radius:16px;padding:28px 34px;text-align:center;color:#fff"><div style="font-size:35px;font-weight:900;line-height:1.4">就労・長期滞在は別の手続きが必要です</div></div>
+  <div style="display:flex;justify-content:space-between;align-items:center;font-size:24px;font-weight:700;color:#9AA8AE"><span>{{ handle }}</span><span>3 / 6</span></div>
+</section>
+
+<section class="page" data-screen-label="02-4 直行便" style="display:flex;flex-direction:column;gap:26px;padding:56px 60px 44px;background:#F3F1EB;overflow:hidden;font-family:'Zen Kaku Gothic New',sans-serif;color:#0F4A5F">
+  <div style="background:#EFB73C;border-radius:8px;padding:16px 28px;font-size:56px;font-weight:900;line-height:1.15;letter-spacing:-.03em;text-align:center">成田〜タシケント直行便</div>
+  <div style="background:#0F4A5F;border-radius:18px;padding:46px 40px;text-align:center">
+    <div style="font-size:30px;font-weight:700;color:#EFB73C;letter-spacing:.08em">DIRECT FLIGHT</div>
+    <div style="font-family:'Zen Maru Gothic',sans-serif;font-size:96px;font-weight:900;color:#fff;line-height:1.12;margin-top:6px">週2便</div>
+    <div style="margin-top:12px;font-size:31px;font-weight:700;color:#CFE3E9">時期により週1便になることも</div>
+  </div>
+  <div style="position:relative;flex:1;min-height:320px;border-radius:14px;overflow:hidden;border:6px solid #fff;box-shadow:0 10px 28px rgba(15,74,95,.14)"><image-slot id="p02b" shape="rect" placeholder="機内や空港の飛行機の写真"></image-slot></div>
+  <div style="background:#fff;border-radius:14px;padding:24px 30px;display:flex;gap:22px;align-items:baseline"><div style="font-size:28px;font-weight:900;color:#C0552F;flex:none;width:130px">要確認</div><div style="font-size:30px;font-weight:700;line-height:1.5">航空会社名／運航曜日／減便になる時期</div></div>
+  <div style="display:flex;justify-content:space-between;align-items:center;font-size:24px;font-weight:700;color:#9AA8AE"><span>{{ handle }}</span><span>4 / 6</span></div>
+</section>
+
+<section class="page" data-screen-label="02-5 経由便" style="display:flex;flex-direction:column;gap:26px;padding:56px 60px 44px;background:#F3F1EB;overflow:hidden;font-family:'Zen Kaku Gothic New',sans-serif;color:#0F4A5F">
+  <div style="background:#2E9BB5;border-radius:8px;padding:16px 28px;font-size:56px;font-weight:900;line-height:1.15;letter-spacing:-.03em;text-align:center;color:#fff">便がない日は経由で</div>
+  <div style="display:flex;flex-direction:column;gap:16px;flex:1;justify-content:space-evenly">
+    <div style="background:#fff;border-radius:14px;padding:30px 34px;display:flex;align-items:center;gap:26px"><div style="font-family:'Zen Maru Gothic',sans-serif;font-size:44px;font-weight:900;color:#EFB73C;flex:none;width:52px">1</div><div><div style="font-size:46px;font-weight:900;line-height:1.2">仁川（ソウル）</div><div style="margin-top:4px;font-size:29px;font-weight:500;color:#6E7A80">乗り継ぎがしやすい定番ルート</div></div></div>
+    <div style="background:#fff;border-radius:14px;padding:30px 34px;display:flex;align-items:center;gap:26px"><div style="font-family:'Zen Maru Gothic',sans-serif;font-size:44px;font-weight:900;color:#EFB73C;flex:none;width:52px">2</div><div><div style="font-size:46px;font-weight:900;line-height:1.2">上海</div><div style="margin-top:4px;font-size:29px;font-weight:500;color:#6E7A80">便によって所要時間が大きく変わります</div></div></div>
+    <div style="background:#fff;border-radius:14px;padding:30px 34px;display:flex;align-items:center;gap:26px"><div style="font-family:'Zen Maru Gothic',sans-serif;font-size:44px;font-weight:900;color:#EFB73C;flex:none;width:52px">3</div><div><div style="font-size:46px;font-weight:900;line-height:1.2">北京</div><div style="margin-top:4px;font-size:29px;font-weight:500;color:#6E7A80">トランジットの規定は事前に確認を</div></div></div>
+  </div>
+  <p style="margin:0;font-size:33px;line-height:1.6;font-weight:500;text-wrap:pretty">直行便が飛ばない曜日でも、経由便なら行けます。日程の自由度は意外と高めです。</p>
+  <div style="display:flex;justify-content:space-between;align-items:center;font-size:24px;font-weight:700;color:#9AA8AE"><span>{{ handle }}</span><span>5 / 6</span></div>
+</section>
+
+<section class="page" data-screen-label="02-6 航空券" style="display:flex;flex-direction:column;gap:26px;padding:56px 60px 44px;background:#F3F1EB;overflow:hidden;font-family:'Zen Kaku Gothic New',sans-serif;color:#0F4A5F">
+  <div style="background:#EFB73C;border-radius:8px;padding:16px 28px;font-size:56px;font-weight:900;line-height:1.15;letter-spacing:-.03em;text-align:center">航空券はいくら？</div>
+  <div style="background:#0F4A5F;border-radius:18px;padding:52px 40px;text-align:center;flex:1;display:flex;flex-direction:column;justify-content:center">
+    <div style="font-size:30px;font-weight:700;color:#EFB73C;letter-spacing:.08em">ONE WAY</div>
+    <div style="font-family:'Zen Maru Gothic',sans-serif;font-size:88px;font-weight:900;color:#fff;line-height:1.12;margin-top:8px">片道15〜30万円</div>
+    <div style="margin-top:14px;font-size:31px;font-weight:700;color:#CFE3E9">時期・航空会社・予約タイミングで変動</div>
+  </div>
+  <p style="margin:0;font-size:33px;line-height:1.6;font-weight:500;text-wrap:pretty">安い時期を狙うか、経由便を組み合わせるかで金額は大きく変わります。まずは相場感だけ持っておくと便利です。</p>
+  <div style="background:#EFB73C;border-radius:16px;padding:28px 34px;text-align:center"><div style="font-size:38px;font-weight:900;line-height:1.4">行ってみたいと思ったら<br />保存しておいてください</div></div>
+  <div style="display:flex;justify-content:space-between;align-items:center;font-size:24px;font-weight:700;color:#9AA8AE"><span>{{ handle }}</span><span>6 / 6</span></div>
+</section>
+
+<!-- ========== 03 治安がいい国、ウズベキスタン（6枚） ========== -->
+<section class="page" data-screen-label="03-1 表紙" style="position:relative;overflow:hidden;background:#0F4A5F;font-family:'Zen Kaku Gothic New',sans-serif">
+  <div style="position:absolute;inset:0"><image-slot id="p03cov" src="images/night-plaza.jpeg" src="assets/night-magiccity.jpeg" shape="rect" placeholder="夜のタシケント市街、人が歩いている様子の写真"></image-slot></div>
+  <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,74,95,.72) 0%,rgba(15,74,95,.30) 40%,rgba(10,54,70,.94) 100%);pointer-events:none"></div>
+  <div style="position:absolute;inset:0;padding:64px 60px;display:flex;flex-direction:column;justify-content:space-between;pointer-events:none">
+    <div style="display:flex;align-items:center;gap:18px">
+      <div style="background:#EFB73C;color:#0F4A5F;font-family:'Zen Maru Gothic',sans-serif;font-weight:900;font-size:40px;width:84px;height:84px;border-radius:50%;display:flex;align-items:center;justify-content:center">03</div>
+      <div style="color:#EFB73C;font-size:30px;font-weight:900;letter-spacing:.16em">UZBEKISTAN NOW</div>
+    </div>
+    <div>
+      <h1 style="margin:0;font-size:104px;font-weight:900;line-height:1.1;letter-spacing:-.045em;color:#fff;text-shadow:0 6px 30px rgba(0,0,0,.45)">治安がいい国、<br />ウズベキスタン</h1>
+      <p style="margin:26px 0 0;font-size:38px;font-weight:700;line-height:1.5;color:#DCE8EC">現地在住の日本人いわく<br />「日本より安心」。</p>
+      <div style="margin-top:32px;display:inline-block;background:#EFB73C;color:#0F4A5F;font-size:32px;font-weight:900;padding:16px 32px;border-radius:999px">{{ cta }}</div>
+    </div>
+  </div>
+</section>
+
+<section class="page" data-screen-label="03-2 日本より安心" style="display:flex;flex-direction:column;gap:28px;padding:56px 60px 44px;background:#F3F1EB;overflow:hidden;font-family:'Zen Kaku Gothic New',sans-serif;color:#0F4A5F">
+  <div style="background:#EFB73C;border-radius:8px;padding:16px 28px;font-size:56px;font-weight:900;line-height:1.15;letter-spacing:-.03em;text-align:center">在住者の実感</div>
+  <div style="background:#0F4A5F;border-radius:18px;padding:52px 44px">
+    <div style="font-family:'Zen Maru Gothic',sans-serif;font-size:72px;font-weight:900;color:#fff;line-height:1.3">「正直、<br />日本より安心」</div>
+    <div style="margin-top:22px;font-size:30px;font-weight:700;color:#EFB73C">— 現地在住の日本人</div>
+  </div>
+  <div style="position:relative;flex:1;min-height:340px;border-radius:14px;overflow:hidden;border:6px solid #fff;box-shadow:0 10px 28px rgba(15,74,95,.14)"><image-slot id="p03a" src="assets/park-path.jpeg" shape="rect" placeholder="公園や広場でくつろぐ地元の人たちの写真"></image-slot></div>
+  <p style="margin:0;font-size:33px;line-height:1.6;font-weight:500;text-wrap:pretty">日本人に対しても友好的で、道に迷えば声をかけてくれることも。観光客の受け入れ体制も年々整っています。</p>
+  <div style="display:flex;justify-content:space-between;align-items:center;font-size:24px;font-weight:700;color:#9AA8AE"><span>{{ handle }}</span><span>2 / 6</span></div>
+</section>
+
+<section class="page" data-screen-label="03-3 夜も活気" style="display:flex;flex-direction:column;gap:26px;padding:56px 60px 44px;background:#F3F1EB;overflow:hidden;font-family:'Zen Kaku Gothic New',sans-serif;color:#0F4A5F">
+  <div style="background:#2E9BB5;border-radius:8px;padding:16px 28px;font-size:56px;font-weight:900;line-height:1.15;letter-spacing:-.03em;text-align:center;color:#fff">夜でも人が歩いている</div>
+  <div style="position:relative;flex:1;min-height:520px;border-radius:14px;overflow:hidden;border:6px solid #fff;box-shadow:0 10px 28px rgba(15,74,95,.14)"><image-slot id="p03b" src="images/night-plaza.jpeg" shape="rect" placeholder="夜のライトアップされた広場や商店街の写真"></image-slot></div>
+  <p style="margin:0;font-size:35px;line-height:1.65;font-weight:500;text-wrap:pretty">中心部は街灯が多く、夜でも家族連れや若者が歩いています。<b style="color:#C0552F">街に活気がある</b>ことが、そのまま安心感につながっています。</p>
+  <div style="background:#fff;border-radius:14px;padding:24px 30px"><div style="font-size:27px;font-weight:900;color:#C0552F">要確認</div><div style="margin-top:6px;font-size:30px;font-weight:500;line-height:1.5">治安の良さが伝わる具体的なエピソードがあれば追記します。</div></div>
+  <div style="display:flex;justify-content:space-between;align-items:center;font-size:24px;font-weight:700;color:#9AA8AE"><span>{{ handle }}</span><span>3 / 6</span></div>
+</section>
+
+<section class="page" data-screen-label="03-4 Yandex Go" style="display:flex;flex-direction:column;gap:26px;padding:56px 60px 44px;background:#F3F1EB;overflow:hidden;font-family:'Zen Kaku Gothic New',sans-serif;color:#0F4A5F">
+  <div style="background:#EFB73C;border-radius:8px;padding:16px 28px;font-size:56px;font-weight:900;line-height:1.15;letter-spacing:-.03em;text-align:center">移動は「Yandex Go」</div>
+  <div style="background:#0F4A5F;border-radius:18px;padding:44px 40px;text-align:center">
+    <div style="font-family:'Zen Maru Gothic',sans-serif;font-size:76px;font-weight:900;color:#fff;line-height:1.2">明朗会計、しかも安い</div>
+    <p style="margin:18px 0 0;font-size:31px;line-height:1.6;color:#CFE3E9;font-weight:500">配車アプリなら料金が乗る前に確定。<br />値段交渉も、言葉の心配もいりません。</p>
+  </div>
+  <div style="position:relative;flex:1;min-height:300px;border-radius:14px;overflow:hidden;border:6px solid #fff;box-shadow:0 10px 28px rgba(15,74,95,.14)"><image-slot id="p03c" shape="rect" placeholder="配車アプリの画面やタクシー車内の写真"></image-slot></div>
+  <div style="background:#fff;border-radius:14px;padding:24px 30px;display:flex;gap:22px;align-items:baseline"><div style="font-size:30px;font-weight:900;color:#C0552F;flex:none">！</div><div style="font-size:30px;font-weight:700;line-height:1.5">路上で声をかけてくる白タクは、料金トラブルのもと。</div></div>
+  <div style="display:flex;justify-content:space-between;align-items:center;font-size:24px;font-weight:700;color:#9AA8AE"><span>{{ handle }}</span><span>4 / 6</span></div>
+</section>
+
+<section class="page" data-screen-label="03-5 両替" style="display:flex;flex-direction:column;gap:26px;padding:56px 60px 44px;background:#F3F1EB;overflow:hidden;font-family:'Zen Kaku Gothic New',sans-serif;color:#0F4A5F">
+  <div style="background:#2E9BB5;border-radius:8px;padding:16px 28px;font-size:56px;font-weight:900;line-height:1.15;letter-spacing:-.03em;text-align:center;color:#fff">両替はドル持参がおすすめ</div>
+  <div style="display:flex;flex-direction:column;gap:16px;flex:1;justify-content:space-evenly">
+    <div style="background:#fff;border-radius:14px;padding:28px 32px"><div style="font-size:40px;font-weight:900;line-height:1.2">米ドル現金を用意する</div><div style="margin-top:6px;font-size:30px;font-weight:500;line-height:1.55">日本円より、ドルのほうが両替しやすく条件も良好です。</div></div>
+    <div style="background:#fff;border-radius:14px;padding:28px 32px"><div style="font-size:40px;font-weight:900;line-height:1.2">両替は銀行・正規の両替所で</div><div style="margin-top:6px;font-size:30px;font-weight:500;line-height:1.55">路上の両替の誘いには応じないのが基本です。</div></div>
+    <div style="background:#fff;border-radius:14px;padding:28px 32px"><div style="font-size:40px;font-weight:900;line-height:1.2">カードは都市部なら使える</div><div style="margin-top:6px;font-size:30px;font-weight:500;line-height:1.55">ホテルや大型店はOK。屋台や小さな店は現金が確実。</div></div>
+  </div>
+  <div style="display:flex;justify-content:space-between;align-items:center;font-size:24px;font-weight:700;color:#9AA8AE"><span>{{ handle }}</span><span>5 / 6</span></div>
+</section>
+
+<section class="page" data-screen-label="03-6 歩きやすい" style="display:flex;flex-direction:column;gap:26px;padding:56px 60px 44px;background:#F3F1EB;overflow:hidden;font-family:'Zen Kaku Gothic New',sans-serif;color:#0F4A5F">
+  <div style="background:#EFB73C;border-radius:8px;padding:16px 28px;font-size:56px;font-weight:900;line-height:1.15;letter-spacing:-.03em;text-align:center">首都も地方も歩きやすい</div>
+  <div style="position:relative;flex:1;min-height:440px;border-radius:14px;overflow:hidden;border:6px solid #fff;box-shadow:0 10px 28px rgba(15,74,95,.14)"><image-slot id="p03d" shape="rect" placeholder="地方都市の旧市街を歩く旅行者の写真"></image-slot></div>
+  <p style="margin:0;font-size:35px;line-height:1.65;font-weight:500;text-wrap:pretty">サマルカンドやブハラなどの地方都市も、観光エリアは徒歩で回れるサイズ感。歩いて街を知るのに向いた国です。</p>
+  <div style="background:#0F4A5F;border-radius:16px;padding:28px 34px;text-align:center;color:#fff"><div style="font-size:35px;font-weight:900;line-height:1.4">気になることは<span style="color:#EFB73C">コメント</span>でどうぞ</div></div>
+  <p style="margin:0;font-size:26px;line-height:1.5;font-weight:500;color:#6E7A80">※一部地域には渡航情報が出ています。外務省の海外安全情報をご確認ください。</p>
+  <div style="display:flex;justify-content:space-between;align-items:center;font-size:24px;font-weight:700;color:#9AA8AE"><span>{{ handle }}</span><span>6 / 6</span></div>
+</section>
+
+<!-- ========== 04 物価はどのくらい？（6枚） ========== -->
+<section class="page" data-screen-label="04-1 表紙" style="position:relative;overflow:hidden;background:#0F4A5F;font-family:'Zen Kaku Gothic New',sans-serif">
+  <div style="position:absolute;inset:0"><image-slot id="p04cov" src="images/plov.jpeg" src="assets/food-plov.jpeg" shape="rect" placeholder="バザールの果物や香辛料が並ぶ写真"></image-slot></div>
+  <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,74,95,.72) 0%,rgba(15,74,95,.30) 40%,rgba(10,54,70,.94) 100%);pointer-events:none"></div>
+  <div style="position:absolute;inset:0;padding:64px 60px;display:flex;flex-direction:column;justify-content:space-between;pointer-events:none">
+    <div style="display:flex;align-items:center;gap:18px">
+      <div style="background:#EFB73C;color:#0F4A5F;font-family:'Zen Maru Gothic',sans-serif;font-weight:900;font-size:40px;width:84px;height:84px;border-radius:50%;display:flex;align-items:center;justify-content:center">04</div>
+      <div style="color:#EFB73C;font-size:30px;font-weight:900;letter-spacing:.16em">UZBEKISTAN NOW</div>
+    </div>
+    <div>
+      <h1 style="margin:0;font-size:116px;font-weight:900;line-height:1.08;letter-spacing:-.045em;color:#fff;text-shadow:0 6px 30px rgba(0,0,0,.45)">物価は<br />どのくらい？</h1>
+      <p style="margin:26px 0 0;font-size:38px;font-weight:700;line-height:1.5;color:#DCE8EC">バス1回15円の国。<br />でも話はそこで終わりません。</p>
+      <div style="margin-top:32px;display:inline-block;background:#EFB73C;color:#0F4A5F;font-size:32px;font-weight:900;padding:16px 32px;border-radius:999px">{{ cta }}</div>
+    </div>
+  </div>
+</section>
+
+<section class="page" data-screen-label="04-2 バス15円" style="display:flex;flex-direction:column;gap:28px;padding:56px 60px 44px;background:#F3F1EB;overflow:hidden;font-family:'Zen Kaku Gothic New',sans-serif;color:#0F4A5F">
+  <div style="background:#EFB73C;border-radius:8px;padding:16px 28px;font-size:56px;font-weight:900;line-height:1.15;letter-spacing:-.03em;text-align:center">まずインパクトのある数字</div>
+  <div style="background:#0F4A5F;border-radius:18px;padding:52px 40px;text-align:center">
+    <div style="font-size:30px;font-weight:700;color:#EFB73C;letter-spacing:.08em">CITY BUS</div>
+    <div style="font-family:'Zen Maru Gothic',sans-serif;font-size:120px;font-weight:900;color:#fff;line-height:1.05;margin-top:4px">1回15円</div>
+    <div style="margin-top:10px;font-size:31px;font-weight:700;color:#CFE3E9">市内バスの運賃</div>
+  </div>
+  <div style="position:relative;flex:1;min-height:320px;border-radius:14px;overflow:hidden;border:6px solid #fff;box-shadow:0 10px 28px rgba(15,74,95,.14)"><image-slot id="p04a" shape="rect" placeholder="タシケント市内のバスや停留所の写真"></image-slot></div>
+  <p style="margin:0;font-size:33px;line-height:1.6;font-weight:500;text-wrap:pretty">公共交通は生活インフラとして安く保たれています。旅行者にとってもありがたい水準です。</p>
+  <div style="display:flex;justify-content:space-between;align-items:center;font-size:24px;font-weight:700;color:#9AA8AE"><span>{{ handle }}</span><span>2 / 6</span></div>
+</section>
+
+<section class="page" data-screen-label="04-3 価格リスト" style="display:flex;flex-direction:column;gap:22px;padding:56px 60px 44px;background:#F3F1EB;overflow:hidden;font-family:'Zen Kaku Gothic New',sans-serif;color:#0F4A5F">
+  <div style="background:#2E9BB5;border-radius:8px;padding:16px 28px;font-size:56px;font-weight:900;line-height:1.15;letter-spacing:-.03em;text-align:center;color:#fff">これ、いくら？</div>
+  <div style="display:flex;flex-direction:column;gap:15px;flex:1;justify-content:space-evenly">
+    <div style="background:#fff;border-radius:14px;padding:26px 30px;display:flex;justify-content:space-between;align-items:center"><div style="font-size:38px;font-weight:900">バス 1回</div><div style="font-family:'Zen Maru Gothic',sans-serif;font-size:46px;font-weight:900;color:#0F6E88">15円</div></div>
+    <div style="background:#fff;border-radius:14px;padding:26px 30px;display:flex;justify-content:space-between;align-items:center"><div style="font-size:38px;font-weight:900">地下鉄 1回</div><div style="font-family:'Zen Maru Gothic',sans-serif;font-size:46px;font-weight:900;color:#0F6E88">約30円</div></div>
+    <div style="background:#fff;border-radius:14px;padding:26px 30px;display:flex;justify-content:space-between;align-items:center"><div style="font-size:38px;font-weight:900">ランチ（プロフ1皿）</div><div style="font-family:'Zen Maru Gothic',sans-serif;font-size:42px;font-weight:900;color:#0F6E88">約300〜600円</div></div>
+    <div style="background:#fff;border-radius:14px;padding:26px 30px;display:flex;justify-content:space-between;align-items:center"><div style="font-size:38px;font-weight:900">サムサ 1個</div><div style="font-family:'Zen Maru Gothic',sans-serif;font-size:46px;font-weight:900;color:#0F6E88">約100円〜</div></div>
+    <div style="background:#fff;border-radius:14px;padding:26px 30px;display:flex;justify-content:space-between;align-items:center"><div style="font-size:38px;font-weight:900">水 500ml</div><div style="font-family:'Zen Maru Gothic',sans-serif;font-size:46px;font-weight:900;color:#0F6E88">約50円〜</div></div>
+  </div>
+  <p style="margin:0;font-size:27px;line-height:1.5;font-weight:500;color:#6E7A80">※おおよその目安です。観光地・為替・時期によって変わります。</p>
+  <div style="display:flex;justify-content:space-between;align-items:center;font-size:24px;font-weight:700;color:#9AA8AE"><span>{{ handle }}</span><span>3 / 6</span></div>
+</section>
+
+<section class="page" data-screen-label="04-4 通貨" style="display:flex;flex-direction:column;gap:26px;padding:56px 60px 44px;background:#F3F1EB;overflow:hidden;font-family:'Zen Kaku Gothic New',sans-serif;color:#0F4A5F">
+  <div style="background:#EFB73C;border-radius:8px;padding:16px 28px;font-size:56px;font-weight:900;line-height:1.15;letter-spacing:-.03em;text-align:center">通貨は「スム」</div>
+  <div style="background:#0F4A5F;border-radius:18px;padding:44px 40px;text-align:center">
+    <div style="font-size:30px;font-weight:700;color:#EFB73C;letter-spacing:.08em">ざっくり換算</div>
+    <div style="font-family:'Zen Maru Gothic',sans-serif;font-size:82px;font-weight:900;color:#fff;line-height:1.15;margin-top:8px">1万スム ≒ 120円</div>
+    <div style="margin-top:10px;font-size:29px;font-weight:700;color:#CFE3E9">※レートは変動します。ゼロが多いので桁に注意</div>
+  </div>
+  <div style="position:relative;flex:1;min-height:320px;border-radius:14px;overflow:hidden;border:6px solid #fff;box-shadow:0 10px 28px rgba(15,74,95,.14)"><image-slot id="p04b" shape="rect" placeholder="スム紙幣の写真"></image-slot></div>
+  <p style="margin:0;font-size:33px;line-height:1.6;font-weight:500;text-wrap:pretty">桁が大きいので、最初は財布の中が分かりにくい。「万スム＝百円強」と覚えると計算が楽です。</p>
+  <div style="display:flex;justify-content:space-between;align-items:center;font-size:24px;font-weight:700;color:#9AA8AE"><span>{{ handle }}</span><span>4 / 6</span></div>
+</section>
+
+<section class="page" data-screen-label="04-5 安い国から" style="display:flex;flex-direction:column;gap:30px;padding:56px 60px 44px;background:#F3F1EB;overflow:hidden;font-family:'Zen Kaku Gothic New',sans-serif;color:#0F4A5F">
+  <div style="background:#2E9BB5;border-radius:8px;padding:16px 28px;font-size:56px;font-weight:900;line-height:1.15;letter-spacing:-.03em;text-align:center;color:#fff">でも、ここが本題</div>
+  <div style="background:#0F4A5F;border-radius:18px;padding:56px 44px;text-align:center;flex:1;display:flex;flex-direction:column;justify-content:center">
+    <div style="font-family:'Zen Maru Gothic',sans-serif;font-size:72px;font-weight:900;color:#fff;line-height:1.3">「安い国」から<br /><span style="color:#EFB73C">「伸びる国」</span>へ</div>
+    <p style="margin:24px 0 0;font-size:31px;line-height:1.6;color:#CFE3E9;font-weight:500">物価が安いのは、まだ所得が低いから。<br />その所得がいま上がり続けています。</p>
+  </div>
+  <p style="margin:0;font-size:33px;line-height:1.65;font-weight:500;text-wrap:pretty">安さを楽しめるのは、いまだけかもしれません。次回はその成長の中身を数字で見ます。</p>
+  <div style="display:flex;justify-content:space-between;align-items:center;font-size:24px;font-weight:700;color:#9AA8AE"><span>{{ handle }}</span><span>5 / 6</span></div>
+</section>
+
+<section class="page" data-screen-label="04-6 予算" style="display:flex;flex-direction:column;gap:26px;padding:56px 60px 44px;background:#F3F1EB;overflow:hidden;font-family:'Zen Kaku Gothic New',sans-serif;color:#0F4A5F">
+  <div style="background:#EFB73C;border-radius:8px;padding:16px 28px;font-size:56px;font-weight:900;line-height:1.15;letter-spacing:-.03em;text-align:center">1日あたりの目安</div>
+  <div style="display:flex;flex-direction:column;gap:16px;flex:1;justify-content:space-evenly">
+    <div style="background:#fff;border-radius:14px;padding:28px 32px;border-top:8px solid #2E9BB5"><div style="display:flex;justify-content:space-between;align-items:baseline"><div style="font-size:40px;font-weight:900">節約スタイル</div><div style="font-family:'Zen Maru Gothic',sans-serif;font-size:44px;font-weight:900;color:#2E9BB5">3,000円台</div></div><div style="margin-top:6px;font-size:29px;font-weight:500;color:#6E7A80">ローカル食堂＋公共交通＋ゲストハウス</div></div>
+    <div style="background:#fff;border-radius:14px;padding:28px 32px;border-top:8px solid #0F6E88"><div style="display:flex;justify-content:space-between;align-items:baseline"><div style="font-size:40px;font-weight:900">ふつう</div><div style="font-family:'Zen Maru Gothic',sans-serif;font-size:44px;font-weight:900;color:#0F6E88">6,000〜1万円</div></div><div style="margin-top:6px;font-size:29px;font-weight:500;color:#6E7A80">レストラン＋配車アプリ＋中級ホテル</div></div>
+    <div style="background:#fff;border-radius:14px;padding:28px 32px;border-top:8px solid #C0552F"><div style="display:flex;justify-content:space-between;align-items:baseline"><div style="font-size:40px;font-weight:900">ゆったり</div><div style="font-family:'Zen Maru Gothic',sans-serif;font-size:44px;font-weight:900;color:#C0552F">1.5万円〜</div></div><div style="margin-top:6px;font-size:29px;font-weight:500;color:#6E7A80">高級ホテル＋専用車＋ガイド</div></div>
+  </div>
+  <div style="background:#0F4A5F;border-radius:16px;padding:26px 34px;text-align:center;color:#fff"><div style="font-size:34px;font-weight:900;line-height:1.4">日本の感覚だと<span style="color:#EFB73C">3分の1</span>ほど。<br />食とホテルのコスパが高い国です。</div></div>
+  <div style="display:flex;justify-content:space-between;align-items:center;font-size:24px;font-weight:700;color:#9AA8AE"><span>{{ handle }}</span><span>6 / 6</span></div>
+</section>
+
+<!-- ========== 05 人口3,852万人、平均年齢が若い（6枚） ========== -->
+<section class="page" data-screen-label="05-1 表紙" style="position:relative;overflow:hidden;background:#0F4A5F;font-family:'Zen Kaku Gothic New',sans-serif">
+  <div style="position:absolute;inset:0"><image-slot id="p05cov" src="images/park-path.jpeg" src="assets/tashkent-aerial.jpeg" shape="rect" placeholder="街を歩く若者や学生が多い風景の写真"></image-slot></div>
+  <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,74,95,.72) 0%,rgba(15,74,95,.30) 40%,rgba(10,54,70,.94) 100%);pointer-events:none"></div>
+  <div style="position:absolute;inset:0;padding:64px 60px;display:flex;flex-direction:column;justify-content:space-between;pointer-events:none">
+    <div style="display:flex;align-items:center;gap:18px">
+      <div style="background:#EFB73C;color:#0F4A5F;font-family:'Zen Maru Gothic',sans-serif;font-weight:900;font-size:40px;width:84px;height:84px;border-radius:50%;display:flex;align-items:center;justify-content:center">05</div>
+      <div style="color:#EFB73C;font-size:30px;font-weight:900;letter-spacing:.16em">UZBEKISTAN NOW</div>
+    </div>
+    <div>
+      <h1 style="margin:0;font-size:92px;font-weight:900;line-height:1.14;letter-spacing:-.045em;color:#fff;text-shadow:0 6px 30px rgba(0,0,0,.45)">人口3,852万人、<br />平均年齢が若い</h1>
+      <p style="margin:26px 0 0;font-size:38px;font-weight:700;line-height:1.5;color:#DCE8EC">人が増える国の強さを、<br />かんたんに解説します。</p>
+      <div style="margin-top:32px;display:inline-block;background:#EFB73C;color:#0F4A5F;font-size:32px;font-weight:900;padding:16px 32px;border-radius:999px">{{ cta }}</div>
+    </div>
+  </div>
+</section>
+
+<section class="page" data-screen-label="05-2 日本の3分の1" style="display:flex;flex-direction:column;gap:28px;padding:56px 60px 44px;background:#F3F1EB;overflow:hidden;font-family:'Zen Kaku Gothic New',sans-serif;color:#0F4A5F">
+  <div style="background:#EFB73C;border-radius:8px;padding:16px 28px;font-size:56px;font-weight:900;line-height:1.15;letter-spacing:-.03em;text-align:center">日本の約3分の1の人口</div>
+  <div style="background:#0F4A5F;border-radius:18px;padding:46px 40px;text-align:center">
+    <div style="font-size:30px;font-weight:700;color:#EFB73C;letter-spacing:.08em">POPULATION</div>
+    <div style="font-family:'Zen Maru Gothic',sans-serif;font-size:104px;font-weight:900;color:#fff;line-height:1.1;margin-top:4px">3,852万人</div>
+    <div style="margin-top:10px;font-size:31px;font-weight:700;color:#CFE3E9">中央アジアでいちばん多い</div>
+  </div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:18px;flex:1">
+    <div style="background:#fff;border-radius:14px;padding:26px 28px;display:flex;flex-direction:column;justify-content:center;text-align:center"><div style="font-size:27px;font-weight:700;color:#7B8A90">ウズベキスタン</div><div style="font-family:'Zen Maru Gothic',sans-serif;font-size:58px;font-weight:900;color:#0F6E88;line-height:1.15">3,852万</div></div>
+    <div style="background:#fff;border-radius:14px;padding:26px 28px;display:flex;flex-direction:column;justify-content:center;text-align:center"><div style="font-size:27px;font-weight:700;color:#7B8A90">日本</div><div style="font-family:'Zen Maru Gothic',sans-serif;font-size:58px;font-weight:900;color:#7B8A90;line-height:1.15">約1億2千万</div></div>
+  </div>
+  <p style="margin:0;font-size:33px;line-height:1.6;font-weight:500;text-wrap:pretty">国の規模としては決して小さくありません。中央アジア全体の人口の、およそ半分がこの国にいます。</p>
+  <div style="display:flex;justify-content:space-between;align-items:center;font-size:24px;font-weight:700;color:#9AA8AE"><span>{{ handle }}</span><span>2 / 6</span></div>
+</section>
+
+<section class="page" data-screen-label="05-3 平均年齢" style="display:flex;flex-direction:column;gap:28px;padding:56px 60px 44px;background:#F3F1EB;overflow:hidden;font-family:'Zen Kaku Gothic New',sans-serif;color:#0F4A5F">
+  <div style="background:#2E9BB5;border-radius:8px;padding:16px 28px;font-size:56px;font-weight:900;line-height:1.15;letter-spacing:-.03em;text-align:center;color:#fff">平均年齢は日本よりずっと若い</div>
+  <div style="display:flex;flex-direction:column;gap:18px;flex:1;justify-content:center">
+    <div style="background:#fff;border-radius:14px;padding:30px 34px"><div style="font-size:32px;font-weight:900;color:#7B8A90">ウズベキスタン</div><div style="margin-top:10px;display:flex;align-items:center;gap:22px"><div style="width:44%;height:44px;background:#2E9BB5;border-radius:6px"></div><div style="font-family:'Zen Maru Gothic',sans-serif;font-size:52px;font-weight:900;color:#0F6E88">約28歳</div></div></div>
+    <div style="background:#fff;border-radius:14px;padding:30px 34px"><div style="font-size:32px;font-weight:900;color:#7B8A90">日本</div><div style="margin-top:10px;display:flex;align-items:center;gap:22px"><div style="width:86%;height:44px;background:#C9D6DA;border-radius:6px"></div><div style="font-family:'Zen Maru Gothic',sans-serif;font-size:52px;font-weight:900;color:#7B8A90">約50歳</div></div></div>
+  </div>
+  <p style="margin:0;font-size:33px;line-height:1.6;font-weight:500;text-wrap:pretty">年齢の中央値で比べると、日本の半分ほどの若さ。街に子どもと学生の姿があふれています。</p>
+  <p style="margin:0;font-size:26px;line-height:1.5;font-weight:500;color:#6E7A80">※各種公的統計より。年齢中央値はおおよその目安です。</p>
+  <div style="display:flex;justify-content:space-between;align-items:center;font-size:24px;font-weight:700;color:#9AA8AE"><span>{{ handle }}</span><span>3 / 6</span></div>
+</section>
+
+<section class="page" data-screen-label="05-4 人口増加" style="display:flex;flex-direction:column;gap:26px;padding:56px 60px 44px;background:#F3F1EB;overflow:hidden;font-family:'Zen Kaku Gothic New',sans-serif;color:#0F4A5F">
+  <div style="background:#EFB73C;border-radius:8px;padding:16px 28px;font-size:56px;font-weight:900;line-height:1.15;letter-spacing:-.03em;text-align:center">毎年、人口が増えている</div>
+  <div style="position:relative;flex:1;min-height:440px;border-radius:14px;overflow:hidden;border:6px solid #fff;box-shadow:0 10px 28px rgba(15,74,95,.14)"><image-slot id="p05a" src="images/park-path.jpeg" shape="rect" placeholder="子どもや学生が多い学校・公園の写真"></image-slot></div>
+  <p style="margin:0;font-size:35px;line-height:1.65;font-weight:500;text-wrap:pretty">人口が減る国と、増える国。同じ経済の話をしても、前提がまったく違ってきます。</p>
+  <div style="background:#0F4A5F;border-radius:16px;padding:28px 34px;text-align:center;color:#fff"><div style="font-size:35px;font-weight:900;line-height:1.4">需要が自然に増えていく国です</div></div>
+  <div style="display:flex;justify-content:space-between;align-items:center;font-size:24px;font-weight:700;color:#9AA8AE"><span>{{ handle }}</span><span>4 / 6</span></div>
+</section>
+
+<section class="page" data-screen-label="05-5 働き消費する" style="display:flex;flex-direction:column;gap:26px;padding:56px 60px 44px;background:#F3F1EB;overflow:hidden;font-family:'Zen Kaku Gothic New',sans-serif;color:#0F4A5F">
+  <div style="background:#2E9BB5;border-radius:8px;padding:16px 28px;font-size:56px;font-weight:900;line-height:1.15;letter-spacing:-.03em;text-align:center;color:#fff">若い人が働き、消費する</div>
+  <div style="display:flex;flex-direction:column;gap:16px;flex:1;justify-content:space-evenly">
+    <div style="background:#fff;border-radius:14px;padding:28px 32px"><div style="font-size:40px;font-weight:900;line-height:1.2">働き手が増える</div><div style="margin-top:6px;font-size:30px;font-weight:500;line-height:1.55">製造・IT・サービス。人材を確保しやすい局面にあります。</div></div>
+    <div style="background:#fff;border-radius:14px;padding:28px 32px"><div style="font-size:40px;font-weight:900;line-height:1.2">世帯が増える</div><div style="margin-top:6px;font-size:30px;font-weight:500;line-height:1.55">結婚・出産が多く、住宅と家財の需要が生まれ続けます。</div></div>
+    <div style="background:#fff;border-radius:14px;padding:28px 32px"><div style="font-size:40px;font-weight:900;line-height:1.2">消費が伸びる</div><div style="margin-top:6px;font-size:30px;font-weight:500;line-height:1.55">スマホ、外食、教育。若い層がそのまま市場になります。</div></div>
+  </div>
+  <div style="display:flex;justify-content:space-between;align-items:center;font-size:24px;font-weight:700;color:#9AA8AE"><span>{{ handle }}</span><span>5 / 6</span></div>
+</section>
+
+<section class="page" data-screen-label="05-6 街が伸びる" style="display:flex;flex-direction:column;gap:28px;padding:56px 60px 44px;background:#F3F1EB;overflow:hidden;font-family:'Zen Kaku Gothic New',sans-serif;color:#0F4A5F">
+  <div style="background:#EFB73C;border-radius:8px;padding:16px 28px;font-size:56px;font-weight:900;line-height:1.15;letter-spacing:-.03em;text-align:center">だから、街が伸びる</div>
+  <div style="position:relative;flex:1;min-height:420px;border-radius:14px;overflow:hidden;border:6px solid #fff;box-shadow:0 10px 28px rgba(15,74,95,.14)"><image-slot id="p05b" src="images/tashkent-city-sign.jpeg" shape="rect" placeholder="タシケントの建設中の高層ビル・再開発エリアの写真"></image-slot></div>
+  <p style="margin:0;font-size:35px;line-height:1.65;font-weight:500;text-wrap:pretty">人が増え、所得が上がり、街が作り替えられていく。いまタシケントで起きているのはその連鎖です。</p>
+  <div style="background:#EFB73C;border-radius:16px;padding:28px 34px;text-align:center"><div style="font-size:38px;font-weight:900;line-height:1.4">次回は「GDP成長率 8.5%」</div><div style="margin-top:8px;font-size:29px;font-weight:700">{{ cta }}</div></div>
+  <div style="display:flex;justify-content:space-between;align-items:center;font-size:24px;font-weight:700;color:#9AA8AE"><span>{{ handle }}</span><span>6 / 6</span></div>
+</section>
+
+<!-- ========== 06 GDP成長率 8.5%（6枚） ========== -->
+<section class="page" data-screen-label="06-1 表紙" style="position:relative;overflow:hidden;background:#0F4A5F;font-family:'Zen Kaku Gothic New',sans-serif">
+  <div style="position:absolute;inset:0"><image-slot id="p06cov" src="images/tashkent-city-sign.jpeg" src="assets/tashkent-city-sign.jpeg" shape="rect" placeholder="タシケントの新しいビル群・都市開発の写真"></image-slot></div>
+  <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,74,95,.72) 0%,rgba(15,74,95,.30) 40%,rgba(10,54,70,.94) 100%);pointer-events:none"></div>
+  <div style="position:absolute;inset:0;padding:64px 60px;display:flex;flex-direction:column;justify-content:space-between;pointer-events:none">
+    <div style="display:flex;align-items:center;gap:18px">
+      <div style="background:#EFB73C;color:#0F4A5F;font-family:'Zen Maru Gothic',sans-serif;font-weight:900;font-size:40px;width:84px;height:84px;border-radius:50%;display:flex;align-items:center;justify-content:center">06</div>
+      <div style="color:#EFB73C;font-size:30px;font-weight:900;letter-spacing:.16em">UZBEKISTAN NOW</div>
+    </div>
+    <div>
+      <h1 style="margin:0;font-size:120px;font-weight:900;line-height:1.06;letter-spacing:-.045em;color:#fff;text-shadow:0 6px 30px rgba(0,0,0,.45)">GDP成長率<br />8.5%</h1>
+      <p style="margin:26px 0 0;font-size:38px;font-weight:700;line-height:1.5;color:#DCE8EC">2026年上半期の速報値。<br />この数字の意味を解説します。</p>
+      <div style="margin-top:32px;display:inline-block;background:#EFB73C;color:#0F4A5F;font-size:32px;font-weight:900;padding:16px 32px;border-radius:999px">{{ cta }}</div>
+    </div>
+  </div>
+</section>
+
+<section class="page" data-screen-label="06-2 速報値" style="display:flex;flex-direction:column;gap:28px;padding:56px 60px 44px;background:#F3F1EB;overflow:hidden;font-family:'Zen Kaku Gothic New',sans-serif;color:#0F4A5F">
+  <div style="background:#EFB73C;border-radius:8px;padding:16px 28px;font-size:56px;font-weight:900;line-height:1.15;letter-spacing:-.03em;text-align:center">2026年上半期の速報値</div>
+  <div style="background:#0F4A5F;border-radius:18px;padding:52px 40px;text-align:center;flex:1;display:flex;flex-direction:column;justify-content:center">
+    <div style="font-size:30px;font-weight:700;color:#EFB73C;letter-spacing:.08em">REAL GDP GROWTH</div>
+    <div style="font-family:'Zen Maru Gothic',sans-serif;font-size:140px;font-weight:900;color:#fff;line-height:1.02;margin-top:4px">＋8.5%</div>
+    <div style="margin-top:12px;font-size:31px;font-weight:700;color:#CFE3E9">2026年上半期（前年同期比）</div>
+  </div>
+  <p style="margin:0;font-size:33px;line-height:1.6;font-weight:500;text-wrap:pretty">数年にわたって5%以上の成長が続いてきた国。その中でも直近の伸びは高い水準です。</p>
+  <p style="margin:0;font-size:27px;line-height:1.5;font-weight:500;color:#6E7A80">※出典・公表日は確定後に明記します（速報値のため改定される場合があります）。</p>
+  <div style="display:flex;justify-content:space-between;align-items:center;font-size:24px;font-weight:700;color:#9AA8AE"><span>{{ handle }}</span><span>2 / 6</span></div>
+</section>
+
+<section class="page" data-screen-label="06-3 日本と比較" style="display:flex;flex-direction:column;gap:26px;padding:56px 60px 44px;background:#F3F1EB;overflow:hidden;font-family:'Zen Kaku Gothic New',sans-serif;color:#0F4A5F">
+  <div style="background:#2E9BB5;border-radius:8px;padding:16px 28px;font-size:56px;font-weight:900;line-height:1.15;letter-spacing:-.03em;text-align:center;color:#fff">日本と比べてみると</div>
+  <div style="display:flex;flex-direction:column;gap:18px;flex:1;justify-content:center">
+    <div style="background:#fff;border-radius:14px;padding:30px 34px"><div style="font-size:34px;font-weight:900">ウズベキスタン</div><div style="margin-top:12px;display:flex;align-items:center;gap:20px"><div style="width:85%;height:46px;background:#2E9BB5;border-radius:6px"></div><div style="font-family:'Zen Maru Gothic',sans-serif;font-size:44px;font-weight:900;color:#0F6E88">8.5%</div></div></div>
+    <div style="background:#fff;border-radius:14px;padding:30px 34px"><div style="font-size:34px;font-weight:900">世界平均</div><div style="margin-top:12px;display:flex;align-items:center;gap:20px"><div style="width:30%;height:46px;background:#C9D6DA;border-radius:6px"></div><div style="font-family:'Zen Maru Gothic',sans-serif;font-size:44px;font-weight:900;color:#7B8A90">3%前後</div></div></div>
+    <div style="background:#fff;border-radius:14px;padding:30px 34px"><div style="font-size:34px;font-weight:900">日本</div><div style="margin-top:12px;display:flex;align-items:center;gap:20px"><div style="width:10%;height:46px;background:#C9D6DA;border-radius:6px"></div><div style="font-family:'Zen Maru Gothic',sans-serif;font-size:44px;font-weight:900;color:#7B8A90">1%前後</div></div></div>
+  </div>
+  <p style="margin:0;font-size:27px;line-height:1.5;font-weight:500;color:#6E7A80">※比較はイメージです。成長率は年次・出典により異なります。</p>
+  <div style="display:flex;justify-content:space-between;align-items:center;font-size:24px;font-weight:700;color:#9AA8AE"><span>{{ handle }}</span><span>3 / 6</span></div>
+</section>
+
+<section class="page" data-screen-label="06-4 外資ルール" style="display:flex;flex-direction:column;gap:26px;padding:56px 60px 44px;background:#F3F1EB;overflow:hidden;font-family:'Zen Kaku Gothic New',sans-serif;color:#0F4A5F">
+  <div style="background:#EFB73C;border-radius:8px;padding:16px 28px;font-size:56px;font-weight:900;line-height:1.15;letter-spacing:-.03em;text-align:center">外資が入りやすいルールへ</div>
+  <div style="display:flex;flex-direction:column;gap:16px;flex:1;justify-content:space-evenly">
+    <div style="background:#fff;border-radius:14px;padding:28px 32px"><div style="font-size:40px;font-weight:900;line-height:1.2">通貨の交換を自由化</div><div style="margin-top:6px;font-size:30px;font-weight:500;line-height:1.55">利益を国外に持ち出しやすくなり、外国企業が入りやすくなりました。</div></div>
+    <div style="background:#fff;border-radius:14px;padding:28px 32px"><div style="font-size:40px;font-weight:900;line-height:1.2">規制と手続きの簡素化</div><div style="margin-top:6px;font-size:30px;font-weight:500;line-height:1.55">法人設立や許認可のプロセスが段階的に整理されています。</div></div>
+    <div style="background:#fff;border-radius:14px;padding:28px 32px"><div style="font-size:40px;font-weight:900;line-height:1.2">国営から民営へ</div><div style="margin-top:6px;font-size:30px;font-weight:500;line-height:1.55">国有企業の民営化が進行中。民間の参入余地が広がっています。</div></div>
+  </div>
+  <p style="margin:0;font-size:27px;line-height:1.5;font-weight:500;color:#6E7A80">※2016年以降の改革の流れです。個別の制度は最新情報をご確認ください。</p>
+  <div style="display:flex;justify-content:space-between;align-items:center;font-size:24px;font-weight:700;color:#9AA8AE"><span>{{ handle }}</span><span>4 / 6</span></div>
+</section>
+
+<section class="page" data-screen-label="06-5 税優遇" style="display:flex;flex-direction:column;gap:26px;padding:56px 60px 44px;background:#F3F1EB;overflow:hidden;font-family:'Zen Kaku Gothic New',sans-serif;color:#0F4A5F">
+  <div style="background:#2E9BB5;border-radius:8px;padding:16px 28px;font-size:56px;font-weight:900;line-height:1.15;letter-spacing:-.03em;text-align:center;color:#fff">税の優遇がある分野</div>
+  <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px">
+    <div style="background:#0F4A5F;border-radius:14px;padding:30px 20px;text-align:center;color:#fff"><div style="font-family:'Zen Maru Gothic',sans-serif;font-size:44px;font-weight:900">IT</div></div>
+    <div style="background:#0F4A5F;border-radius:14px;padding:30px 20px;text-align:center;color:#fff"><div style="font-family:'Zen Maru Gothic',sans-serif;font-size:44px;font-weight:900">製造</div></div>
+    <div style="background:#0F4A5F;border-radius:14px;padding:30px 20px;text-align:center;color:#fff"><div style="font-family:'Zen Maru Gothic',sans-serif;font-size:44px;font-weight:900">医療</div></div>
+  </div>
+  <p style="margin:0;font-size:35px;line-height:1.65;font-weight:500;text-wrap:pretty">政府が伸ばしたい産業には、税の優遇が用意されています。<b style="color:#C0552F">「どの産業を育てるか」</b>が国としてはっきりしている国です。</p>
+  <div style="position:relative;flex:1;min-height:280px;border-radius:14px;overflow:hidden;border:6px solid #fff;box-shadow:0 10px 28px rgba(15,74,95,.14)"><image-slot id="p06a" shape="rect" placeholder="ITパークやオフィス・工場の写真"></image-slot></div>
+  <div style="background:#fff;border-radius:14px;padding:24px 30px"><div style="font-size:27px;font-weight:900;color:#C0552F">要確認</div><div style="margin-top:6px;font-size:30px;font-weight:500;line-height:1.5">税優遇の正確な制度名・条件と、発信してよい範囲をご指示ください。</div></div>
+  <div style="display:flex;justify-content:space-between;align-items:center;font-size:24px;font-weight:700;color:#9AA8AE"><span>{{ handle }}</span><span>5 / 6</span></div>
+</section>
+
+<section class="page" data-screen-label="06-6 成長の中身" style="display:flex;flex-direction:column;gap:26px;padding:56px 60px 44px;background:#F3F1EB;overflow:hidden;font-family:'Zen Kaku Gothic New',sans-serif;color:#0F4A5F">
+  <div style="background:#EFB73C;border-radius:8px;padding:16px 28px;font-size:56px;font-weight:900;line-height:1.15;letter-spacing:-.03em;text-align:center">成長の中身は？</div>
+  <div style="display:flex;flex-direction:column;gap:16px;flex:1;justify-content:space-evenly">
+    <div style="background:#fff;border-radius:14px;padding:26px 32px"><div style="font-size:38px;font-weight:900;line-height:1.2">建設・不動産</div><div style="margin-top:6px;font-size:29px;font-weight:500;line-height:1.5">住宅需要が強く、大型の再開発が続いています。</div></div>
+    <div style="background:#fff;border-radius:14px;padding:26px 32px"><div style="font-size:38px;font-weight:900;line-height:1.2">観光</div><div style="margin-top:6px;font-size:29px;font-weight:500;line-height:1.5">ビザ緩和と直行便で訪問者が増加。ホテル整備も進行中。</div></div>
+    <div style="background:#fff;border-radius:14px;padding:26px 32px"><div style="font-size:38px;font-weight:900;line-height:1.2">資源・製造</div><div style="margin-top:6px;font-size:29px;font-weight:500;line-height:1.5">金や天然ガスに加え、繊維・自動車の生産も拡大。</div></div>
+  </div>
+  <div style="background:#0F4A5F;border-radius:16px;padding:28px 34px;text-align:center;color:#fff"><div style="font-size:35px;font-weight:900;line-height:1.4">次回は「金の産出量が世界8位」</div></div>
+  <div style="display:flex;justify-content:space-between;align-items:center;font-size:24px;font-weight:700;color:#9AA8AE"><span>{{ handle }}</span><span>6 / 6</span></div>
+</section>
+
+<!-- ========== 07 金の産出量が世界8位（5枚） ========== -->
+<section class="page" data-screen-label="07-1 表紙" style="position:relative;overflow:hidden;background:#0F4A5F;font-family:'Zen Kaku Gothic New',sans-serif">
+  <div style="position:absolute;inset:0"><image-slot id="p07cov" shape="rect" placeholder="金塊やゴールドのイメージ写真、または鉱山の写真"></image-slot></div>
+  <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,74,95,.72) 0%,rgba(15,74,95,.30) 40%,rgba(10,54,70,.94) 100%);pointer-events:none"></div>
+  <div style="position:absolute;inset:0;padding:64px 60px;display:flex;flex-direction:column;justify-content:space-between;pointer-events:none">
+    <div style="display:flex;align-items:center;gap:18px">
+      <div style="background:#EFB73C;color:#0F4A5F;font-family:'Zen Maru Gothic',sans-serif;font-weight:900;font-size:40px;width:84px;height:84px;border-radius:50%;display:flex;align-items:center;justify-content:center">07</div>
+      <div style="color:#EFB73C;font-size:30px;font-weight:900;letter-spacing:.16em">UZBEKISTAN NOW</div>
+    </div>
+    <div>
+      <h1 style="margin:0;font-size:104px;font-weight:900;line-height:1.1;letter-spacing:-.045em;color:#fff;text-shadow:0 6px 30px rgba(0,0,0,.45)">金の産出量が<br />世界8位</h1>
+      <p style="margin:26px 0 0;font-size:38px;font-weight:700;line-height:1.5;color:#DCE8EC">年間130トン。<br />この国を支える柱の話。</p>
+      <div style="margin-top:32px;display:inline-block;background:#EFB73C;color:#0F4A5F;font-size:32px;font-weight:900;padding:16px 32px;border-radius:999px">{{ cta }}</div>
+    </div>
+  </div>
+</section>
+
+<section class="page" data-screen-label="07-2 130トン" style="display:flex;flex-direction:column;gap:28px;padding:56px 60px 44px;background:#F3F1EB;overflow:hidden;font-family:'Zen Kaku Gothic New',sans-serif;color:#0F4A5F">
+  <div style="background:#EFB73C;border-radius:8px;padding:16px 28px;font-size:56px;font-weight:900;line-height:1.15;letter-spacing:-.03em;text-align:center">年間130トン、世界8位</div>
+  <div style="background:#0F4A5F;border-radius:18px;padding:48px 40px;text-align:center">
+    <div style="font-size:30px;font-weight:700;color:#EFB73C;letter-spacing:.1em">GOLD PRODUCTION</div>
+    <div style="font-family:'Zen Maru Gothic',sans-serif;font-size:116px;font-weight:900;color:#EFB73C;line-height:1.05;margin-top:4px">130トン</div>
+    <div style="margin-top:10px;font-size:31px;font-weight:700;color:#CFE3E9">年間産出量／世界8位</div>
+  </div>
+  <div style="position:relative;flex:1;min-height:340px;border-radius:14px;overflow:hidden;border:6px solid #fff;box-shadow:0 10px 28px rgba(15,74,95,.14)"><image-slot id="p07a" shape="rect" placeholder="金鉱山（ムルンタウなど）の写真"></image-slot></div>
+  <p style="margin:0;font-size:33px;line-height:1.6;font-weight:500;text-wrap:pretty">国内には世界最大級の露天掘り金鉱山があります。金は輸出と外貨獲得の主力です。</p>
+  <div style="display:flex;justify-content:space-between;align-items:center;font-size:24px;font-weight:700;color:#9AA8AE"><span>{{ handle }}</span><span>2 / 6</span></div>
+</section>
+
+<section class="page" data-screen-label="07-3 国が金を持つ" style="display:flex;flex-direction:column;gap:30px;padding:56px 60px 44px;background:#F3F1EB;overflow:hidden;font-family:'Zen Kaku Gothic New',sans-serif;color:#0F4A5F">
+  <div style="background:#2E9BB5;border-radius:8px;padding:16px 28px;font-size:56px;font-weight:900;line-height:1.15;letter-spacing:-.03em;text-align:center;color:#fff">国が金を持つ、という意味</div>
+  <div style="background:#0F4A5F;border-radius:18px;padding:52px 44px;flex:1;display:flex;flex-direction:column;justify-content:center">
+    <div style="font-family:'Zen Maru Gothic',sans-serif;font-size:64px;font-weight:900;color:#fff;line-height:1.3">掘れる国は、<br /><span style="color:#EFB73C">外貨を作れる国</span></div>
+    <p style="margin:24px 0 0;font-size:31px;line-height:1.6;color:#CFE3E9;font-weight:500">輸出で外貨が入り、中央銀行が金を積み上げる。<br />それが国の支払い能力になります。</p>
+  </div>
+  <p style="margin:0;font-size:33px;line-height:1.65;font-weight:500;text-wrap:pretty">産業がまだ育っていない国にとって、金はいちばん確実な稼ぎ手です。</p>
+  <div style="display:flex;justify-content:space-between;align-items:center;font-size:24px;font-weight:700;color:#9AA8AE"><span>{{ handle }}</span><span>3 / 6</span></div>
+</section>
+
+<section class="page" data-screen-label="07-4 通貨の裏付け" style="display:flex;flex-direction:column;gap:26px;padding:56px 60px 44px;background:#F3F1EB;overflow:hidden;font-family:'Zen Kaku Gothic New',sans-serif;color:#0F4A5F">
+  <div style="background:#EFB73C;border-radius:8px;padding:16px 28px;font-size:56px;font-weight:900;line-height:1.15;letter-spacing:-.03em;text-align:center">通貨の裏付けになる</div>
+  <div style="display:flex;flex-direction:column;gap:16px;flex:1;justify-content:space-evenly">
+    <div style="background:#fff;border-radius:14px;padding:28px 32px"><div style="font-size:40px;font-weight:900;line-height:1.2">外貨準備の柱になる</div><div style="margin-top:6px;font-size:30px;font-weight:500;line-height:1.55">中央銀行が持つ金は、対外的な信用力そのものです。</div></div>
+    <div style="background:#fff;border-radius:14px;padding:28px 32px"><div style="font-size:40px;font-weight:900;line-height:1.2">通貨の急落を抑える力</div><div style="margin-top:6px;font-size:30px;font-weight:500;line-height:1.55">いざという時に売れる資産があることが、防波堤になります。</div></div>
+    <div style="background:#fff;border-radius:14px;padding:28px 32px"><div style="font-size:40px;font-weight:900;line-height:1.2">金価格の恩恵を受ける</div><div style="margin-top:6px;font-size:30px;font-weight:500;line-height:1.55">金が高い時期は、そのまま国の収入が増えます。</div></div>
+  </div>
+  <div style="background:#fff;border-radius:14px;padding:24px 30px"><div style="font-size:27px;font-weight:900;color:#C0552F">要確認</div><div style="margin-top:6px;font-size:30px;font-weight:500;line-height:1.5">外貨準備に占める金の割合など、補足できる数字があればご記入ください。</div></div>
+  <div style="display:flex;justify-content:space-between;align-items:center;font-size:24px;font-weight:700;color:#9AA8AE"><span>{{ handle }}</span><span>4 / 6</span></div>
+</section>
+
+<section class="page" data-screen-label="07-5 経済の柱" style="display:flex;flex-direction:column;gap:26px;padding:56px 60px 44px;background:#F3F1EB;overflow:hidden;font-family:'Zen Kaku Gothic New',sans-serif;color:#0F4A5F">
+  <div style="background:#2E9BB5;border-radius:8px;padding:16px 28px;font-size:56px;font-weight:900;line-height:1.15;letter-spacing:-.03em;text-align:center;color:#fff">経済を支える柱</div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:18px;flex:1">
+    <div style="background:#fff;border-radius:14px;padding:28px 30px;display:flex;flex-direction:column;justify-content:center"><div style="font-size:38px;font-weight:900">金</div><div style="margin-top:6px;font-size:28px;font-weight:500;line-height:1.5">年間130トン、世界8位</div></div>
+    <div style="background:#fff;border-radius:14px;padding:28px 30px;display:flex;flex-direction:column;justify-content:center"><div style="font-size:38px;font-weight:900">天然ガス</div><div style="margin-top:6px;font-size:28px;font-weight:500;line-height:1.5">国内エネルギーの主役</div></div>
+    <div style="background:#fff;border-radius:14px;padding:28px 30px;display:flex;flex-direction:column;justify-content:center"><div style="font-size:38px;font-weight:900">銅・ウラン</div><div style="margin-top:6px;font-size:28px;font-weight:500;line-height:1.5">世界有数の産出国</div></div>
+    <div style="background:#fff;border-radius:14px;padding:28px 30px;display:flex;flex-direction:column;justify-content:center"><div style="font-size:38px;font-weight:900">綿花・繊維</div><div style="margin-top:6px;font-size:28px;font-weight:500;line-height:1.5">加工して売る形へ移行中</div></div>
+  </div>
+  <p style="margin:0;font-size:33px;line-height:1.6;font-weight:500;text-wrap:pretty">「掘って売る」から「加工して売る」へ。それが、いまの成長の中身です。</p>
+  <div style="display:flex;justify-content:space-between;align-items:center;font-size:24px;font-weight:700;color:#9AA8AE"><span>{{ handle }}</span><span>5 / 6</span></div>
+</section>
+
+<!-- ========== 08 サマルカンドがすごい（6枚） ========== -->
+<section class="page" data-screen-label="08-1 表紙" style="position:relative;overflow:hidden;background:#0F4A5F;font-family:'Zen Kaku Gothic New',sans-serif">
+  <div style="position:absolute;inset:0"><image-slot id="p08cov" shape="rect" placeholder="レギスタン広場の青いタイルの全景写真"></image-slot></div>
+  <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,74,95,.70) 0%,rgba(15,74,95,.28) 40%,rgba(10,54,70,.94) 100%);pointer-events:none"></div>
+  <div style="position:absolute;inset:0;padding:64px 60px;display:flex;flex-direction:column;justify-content:space-between;pointer-events:none">
+    <div style="display:flex;align-items:center;gap:18px">
+      <div style="background:#EFB73C;color:#0F4A5F;font-family:'Zen Maru Gothic',sans-serif;font-weight:900;font-size:40px;width:84px;height:84px;border-radius:50%;display:flex;align-items:center;justify-content:center">08</div>
+      <div style="color:#EFB73C;font-size:30px;font-weight:900;letter-spacing:.16em">UZBEKISTAN NOW</div>
+    </div>
+    <div>
+      <h1 style="margin:0;font-size:124px;font-weight:900;line-height:1.06;letter-spacing:-.045em;color:#fff;text-shadow:0 6px 30px rgba(0,0,0,.45)">サマルカンド<br />がすごい</h1>
+      <p style="margin:26px 0 0;font-size:38px;font-weight:700;line-height:1.5;color:#DCE8EC">街全体が世界遺産。<br />写真映えが桁違いです。</p>
+      <div style="margin-top:32px;display:inline-block;background:#EFB73C;color:#0F4A5F;font-size:32px;font-weight:900;padding:16px 32px;border-radius:999px">{{ cta }}</div>
+    </div>
+  </div>
+</section>
+
+<section class="page" data-screen-label="08-2 街全体が世界遺産" style="display:flex;flex-direction:column;gap:28px;padding:56px 60px 44px;background:#F3F1EB;overflow:hidden;font-family:'Zen Kaku Gothic New',sans-serif;color:#0F4A5F">
+  <div style="background:#EFB73C;border-radius:8px;padding:16px 28px;font-size:56px;font-weight:900;line-height:1.15;letter-spacing:-.03em;text-align:center">街全体が世界遺産</div>
+  <div style="position:relative;flex:1;min-height:500px;border-radius:14px;overflow:hidden;border:6px solid #fff;box-shadow:0 10px 28px rgba(15,74,95,.14)"><image-slot id="p08a" shape="rect" placeholder="サマルカンドの街並み全景の写真"></image-slot></div>
+  <p style="margin:0;font-size:35px;line-height:1.65;font-weight:500;text-wrap:pretty">「サマルカンド – 文化交差路」としてユネスコ世界遺産に登録。特定の建物ではなく、<b style="color:#C0552F">街そのもの</b>が対象です。</p>
+  <div style="background:#0F4A5F;border-radius:16px;padding:26px 34px;text-align:center;color:#fff"><div style="font-size:34px;font-weight:900;line-height:1.4">歩いているだけで遺産の中にいます</div></div>
+  <div style="display:flex;justify-content:space-between;align-items:center;font-size:24px;font-weight:700;color:#9AA8AE"><span>{{ handle }}</span><span>2 / 6</span></div>
+</section>
+
+<section class="page" data-screen-label="08-3 レギスタン広場" style="display:flex;flex-direction:column;gap:26px;padding:56px 60px 44px;background:#F3F1EB;overflow:hidden;font-family:'Zen Kaku Gothic New',sans-serif;color:#0F4A5F">
+  <div style="background:#2E9BB5;border-radius:8px;padding:16px 28px;font-size:56px;font-weight:900;line-height:1.15;letter-spacing:-.03em;text-align:center;color:#fff">青いタイルのレギスタン広場</div>
+  <div style="position:relative;flex:1;min-height:480px;border-radius:14px;overflow:hidden;border:6px solid #fff;box-shadow:0 10px 28px rgba(15,74,95,.14)"><image-slot id="p08b" shape="rect" placeholder="レギスタン広場の3つのメドレセの写真"></image-slot></div>
+  <p style="margin:0;font-size:35px;line-height:1.65;font-weight:500;text-wrap:pretty">3つのメドレセ（神学校）が広場を囲む、この国の象徴。青いタイルが太陽の角度で色を変えます。</p>
+  <div style="display:flex;gap:16px">
+    <div style="flex:1;background:#fff;border-radius:14px;padding:22px 26px"><div style="font-size:25px;font-weight:700;color:#7B8A90">ベストタイム</div><div style="font-size:34px;font-weight:900;color:#0F6E88">朝いちばん／日没後</div></div>
+    <div style="flex:1;background:#fff;border-radius:14px;padding:22px 26px"><div style="font-size:25px;font-weight:700;color:#7B8A90">夜</div><div style="font-size:34px;font-weight:900;color:#0F6E88">ライトアップあり</div></div>
+  </div>
+  <div style="display:flex;justify-content:space-between;align-items:center;font-size:24px;font-weight:700;color:#9AA8AE"><span>{{ handle }}</span><span>3 / 6</span></div>
+</section>
+
+<section class="page" data-screen-label="08-4 シルクロード" style="display:flex;flex-direction:column;gap:28px;padding:56px 60px 44px;background:#F3F1EB;overflow:hidden;font-family:'Zen Kaku Gothic New',sans-serif;color:#0F4A5F">
+  <div style="background:#EFB73C;border-radius:8px;padding:16px 28px;font-size:56px;font-weight:900;line-height:1.15;letter-spacing:-.03em;text-align:center">シルクロードの中心だった街</div>
+  <div style="background:#0F4A5F;border-radius:18px;padding:48px 44px">
+    <div style="font-family:'Zen Maru Gothic',sans-serif;font-size:66px;font-weight:900;color:#fff;line-height:1.3">東西の文化が<br />ここで交わった</div>
+    <p style="margin:22px 0 0;font-size:31px;line-height:1.6;color:#CFE3E9;font-weight:500">中国、ペルシャ、インド、ヨーロッパ。<br />商人と技術と宗教が行き交う結節点でした。</p>
+  </div>
+  <div style="position:relative;flex:1;min-height:300px;border-radius:14px;overflow:hidden;border:6px solid #fff;box-shadow:0 10px 28px rgba(15,74,95,.14)"><image-slot id="p08c" shape="rect" placeholder="シャーヒズィンダ廟群やビビハニム・モスクの写真"></image-slot></div>
+  <p style="margin:0;font-size:33px;line-height:1.6;font-weight:500;text-wrap:pretty">14世紀、ティムール帝国の首都として各地から職人が集められ、この街が作られました。</p>
+  <div style="display:flex;justify-content:space-between;align-items:center;font-size:24px;font-weight:700;color:#9AA8AE"><span>{{ handle }}</span><span>4 / 6</span></div>
+</section>
+
+<section class="page" data-screen-label="08-5 高速鉄道" style="display:flex;flex-direction:column;gap:26px;padding:56px 60px 44px;background:#F3F1EB;overflow:hidden;font-family:'Zen Kaku Gothic New',sans-serif;color:#0F4A5F">
+  <div style="background:#2E9BB5;border-radius:8px;padding:16px 28px;font-size:56px;font-weight:900;line-height:1.15;letter-spacing:-.03em;text-align:center;color:#fff">タシケントから高速鉄道で</div>
+  <div style="background:#0F4A5F;border-radius:18px;padding:48px 40px;text-align:center">
+    <div style="font-size:30px;font-weight:700;color:#EFB73C;letter-spacing:.08em">TASHKENT → SAMARKAND</div>
+    <div style="font-family:'Zen Maru Gothic',sans-serif;font-size:104px;font-weight:900;color:#fff;line-height:1.08;margin-top:6px">約2時間</div>
+    <div style="margin-top:10px;font-size:31px;font-weight:700;color:#CFE3E9">座席指定の特急列車</div>
+  </div>
+  <div style="position:relative;flex:1;min-height:300px;border-radius:14px;overflow:hidden;border:6px solid #fff;box-shadow:0 10px 28px rgba(15,74,95,.14)"><image-slot id="p08d" shape="rect" placeholder="高速鉄道アフラシャブ号の車両や車内の写真"></image-slot></div>
+  <div style="background:#fff;border-radius:14px;padding:24px 30px"><div style="font-size:27px;font-weight:900;color:#C0552F">要確認</div><div style="margin-top:6px;font-size:30px;font-weight:500;line-height:1.5">正確な所要時間と運賃、ほかにおすすめの街があればご記入ください。</div></div>
+  <div style="display:flex;justify-content:space-between;align-items:center;font-size:24px;font-weight:700;color:#9AA8AE"><span>{{ handle }}</span><span>5 / 6</span></div>
+</section>
+
+<section class="page" data-screen-label="08-6 写真映え" style="display:flex;flex-direction:column;gap:26px;padding:56px 60px 44px;background:#F3F1EB;overflow:hidden;font-family:'Zen Kaku Gothic New',sans-serif;color:#0F4A5F">
+  <div style="background:#EFB73C;border-radius:8px;padding:16px 28px;font-size:56px;font-weight:900;line-height:1.15;letter-spacing:-.03em;text-align:center">写真映えが桁違い</div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;flex:1">
+    <div style="position:relative;border-radius:14px;overflow:hidden;border:5px solid #fff"><image-slot id="p08e1" shape="rect" placeholder="青いドームのアップ写真"></image-slot></div>
+    <div style="position:relative;border-radius:14px;overflow:hidden;border:5px solid #fff"><image-slot id="p08e2" shape="rect" placeholder="タイルの幾何学模様のアップ写真"></image-slot></div>
+    <div style="position:relative;border-radius:14px;overflow:hidden;border:5px solid #fff"><image-slot id="p08e3" shape="rect" placeholder="参道やアーチ越しの人物写真"></image-slot></div>
+    <div style="position:relative;border-radius:14px;overflow:hidden;border:5px solid #fff"><image-slot id="p08e4" shape="rect" placeholder="夜のライトアップ写真"></image-slot></div>
+  </div>
+  <p style="margin:0;font-size:33px;line-height:1.6;font-weight:500;text-wrap:pretty">どこを撮っても青。SNSで人気が伸びているのも納得の街です。</p>
+  <div style="background:#0F4A5F;border-radius:16px;padding:28px 34px;text-align:center;color:#fff"><div style="font-size:35px;font-weight:900;line-height:1.4">行きたくなったら<span style="color:#EFB73C">保存</span>を</div></div>
+  <div style="display:flex;justify-content:space-between;align-items:center;font-size:24px;font-weight:700;color:#9AA8AE"><span>{{ handle }}</span><span>6 / 6</span></div>
+</section>
+
+<!-- ========== 09 20年前のドバイに似ている理由（5枚） ========== -->
+<section class="page" data-screen-label="09-1 表紙" style="position:relative;overflow:hidden;background:#0F4A5F;font-family:'Zen Kaku Gothic New',sans-serif">
+  <div style="position:absolute;inset:0"><image-slot id="p09cov" src="images/skyline-pool.jpeg" src="assets/tashkent-aerial.jpeg" shape="rect" placeholder="建設クレーンが並ぶタシケントのスカイラインの写真"></image-slot></div>
+  <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,74,95,.74) 0%,rgba(15,74,95,.32) 40%,rgba(10,54,70,.94) 100%);pointer-events:none"></div>
+  <div style="position:absolute;inset:0;padding:64px 60px;display:flex;flex-direction:column;justify-content:space-between;pointer-events:none">
+    <div style="display:flex;align-items:center;gap:18px">
+      <div style="background:#EFB73C;color:#0F4A5F;font-family:'Zen Maru Gothic',sans-serif;font-weight:900;font-size:40px;width:84px;height:84px;border-radius:50%;display:flex;align-items:center;justify-content:center">09</div>
+      <div style="color:#EFB73C;font-size:30px;font-weight:900;letter-spacing:.16em">UZBEKISTAN NOW</div>
+    </div>
+    <div>
+      <h1 style="margin:0;font-size:94px;font-weight:900;line-height:1.14;letter-spacing:-.045em;color:#fff;text-shadow:0 6px 30px rgba(0,0,0,.45)">20年前のドバイに<br />似ている理由</h1>
+      <p style="margin:26px 0 0;font-size:38px;font-weight:700;line-height:1.5;color:#DCE8EC">共通点と、違うところ。<br />正直に比べます。</p>
+      <div style="margin-top:32px;display:inline-block;background:#EFB73C;color:#0F4A5F;font-size:32px;font-weight:900;padding:16px 32px;border-radius:999px">{{ cta }}</div>
+    </div>
+  </div>
+</section>
+
+<section class="page" data-screen-label="09-2 ビフォーアフター" style="display:flex;flex-direction:column;gap:22px;padding:56px 60px 44px;background:#F3F1EB;overflow:hidden;font-family:'Zen Kaku Gothic New',sans-serif;color:#0F4A5F">
+  <div style="background:#EFB73C;border-radius:8px;padding:16px 28px;font-size:56px;font-weight:900;line-height:1.15;letter-spacing:-.03em;text-align:center">この景色、似ていませんか</div>
+  <div style="flex:1;min-height:0;display:flex;flex-direction:column;gap:18px">
+    <div style="flex:1;min-height:0;display:flex;flex-direction:column;gap:10px">
+      <div style="font-size:32px;font-weight:900;color:#7B8A90">かつてのドバイ</div>
+      <div style="position:relative;flex:1;min-height:0;border-radius:14px;overflow:hidden;border:6px solid #fff;box-shadow:0 8px 22px rgba(15,74,95,.12)"><image-slot id="p09a" shape="rect" placeholder="20年前のドバイの街並みの写真"></image-slot></div>
+    </div>
+    <div style="flex:1;min-height:0;display:flex;flex-direction:column;gap:10px">
+      <div style="font-size:32px;font-weight:900;color:#0F6E88">いまのタシケント</div>
+      <div style="position:relative;flex:1;min-height:0;border-radius:14px;overflow:hidden;border:6px solid #fff;box-shadow:0 8px 22px rgba(15,74,95,.12)"><image-slot id="p09b" src="images/tashkent-city-sign.jpeg" src="assets/tashkent-city-sign.jpeg" shape="rect" placeholder="現在のタシケントの建設中スカイラインの写真"></image-slot></div>
+    </div>
+  </div>
+  <p style="margin:0;font-size:31px;line-height:1.55;font-weight:500;text-wrap:pretty">建設クレーンが並び、街の輪郭が毎年変わっていく段階です。</p>
+  <div style="display:flex;justify-content:space-between;align-items:center;font-size:24px;font-weight:700;color:#9AA8AE"><span>{{ handle }}</span><span>2 / 6</span></div>
+</section>
+
+<section class="page" data-screen-label="09-3 共通点" style="display:flex;flex-direction:column;gap:26px;padding:56px 60px 44px;background:#F3F1EB;overflow:hidden;font-family:'Zen Kaku Gothic New',sans-serif;color:#0F4A5F">
+  <div style="background:#2E9BB5;border-radius:8px;padding:16px 28px;font-size:56px;font-weight:900;line-height:1.15;letter-spacing:-.03em;text-align:center;color:#fff">共通点は「ルール作り」</div>
+  <div style="display:flex;flex-direction:column;gap:16px;flex:1;justify-content:space-evenly">
+    <div style="background:#fff;border-radius:14px;padding:28px 32px;display:flex;gap:24px"><div style="font-family:'Zen Maru Gothic',sans-serif;font-size:44px;font-weight:900;color:#EFB73C;flex:none;width:50px">1</div><div><div style="font-size:40px;font-weight:900;line-height:1.2">外資を呼び込む制度改革</div><div style="margin-top:6px;font-size:29px;font-weight:500;line-height:1.5">通貨の自由化、規制緩和、税の優遇。国が意図して開いています。</div></div></div>
+    <div style="background:#fff;border-radius:14px;padding:28px 32px;display:flex;gap:24px"><div style="font-family:'Zen Maru Gothic',sans-serif;font-size:44px;font-weight:900;color:#EFB73C;flex:none;width:50px">2</div><div><div style="font-size:40px;font-weight:900;line-height:1.2">資源収入を都市に投じる</div><div style="margin-top:6px;font-size:29px;font-weight:500;line-height:1.5">金や天然ガスの収入を、インフラと都市開発に回しています。</div></div></div>
+    <div style="background:#fff;border-radius:14px;padding:28px 32px;display:flex;gap:24px"><div style="font-family:'Zen Maru Gothic',sans-serif;font-size:44px;font-weight:900;color:#EFB73C;flex:none;width:50px">3</div><div><div style="font-size:40px;font-weight:900;line-height:1.2">観光とハブ化を狙う</div><div style="margin-top:6px;font-size:29px;font-weight:500;line-height:1.5">ビザ免除と直行便。人を通す国になろうとしています。</div></div></div>
+  </div>
+  <div style="display:flex;justify-content:space-between;align-items:center;font-size:24px;font-weight:700;color:#9AA8AE"><span>{{ handle }}</span><span>3 / 6</span></div>
+</section>
+
+<section class="page" data-screen-label="09-4 違い" style="display:flex;flex-direction:column;gap:26px;padding:56px 60px 44px;background:#F3F1EB;overflow:hidden;font-family:'Zen Kaku Gothic New',sans-serif;color:#0F4A5F">
+  <div style="background:#C0552F;border-radius:8px;padding:16px 28px;font-size:56px;font-weight:900;line-height:1.15;letter-spacing:-.03em;text-align:center;color:#fff">でも、違いもある</div>
+  <div style="display:flex;flex-direction:column;gap:16px;flex:1;justify-content:space-evenly">
+    <div style="background:#fff;border-radius:14px;padding:28px 32px"><div style="font-size:40px;font-weight:900;line-height:1.2">石油の規模が違う</div><div style="margin-top:6px;font-size:29px;font-weight:500;line-height:1.5">ドバイのような石油マネーの厚みは前提にできません。</div></div>
+    <div style="background:#fff;border-radius:14px;padding:28px 32px"><div style="font-size:40px;font-weight:900;line-height:1.2">海がない（内陸国）</div><div style="margin-top:6px;font-size:29px;font-weight:500;line-height:1.5">港を持てず、物流は陸路と空路に限られます。</div></div>
+    <div style="background:#fff;border-radius:14px;padding:28px 32px"><div style="font-size:40px;font-weight:900;line-height:1.2">リスクの種類が違う</div><div style="margin-top:6px;font-size:29px;font-weight:500;line-height:1.5">通貨、制度、情報の少なさ。同じ道をたどる保証はありません。</div></div>
+  </div>
+  <p style="margin:0;font-size:27px;line-height:1.5;font-weight:500;color:#6E7A80">※比較は理解のための例えで、将来の成長を示すものではありません。</p>
+  <div style="display:flex;justify-content:space-between;align-items:center;font-size:24px;font-weight:700;color:#9AA8AE"><span>{{ handle }}</span><span>4 / 6</span></div>
+</section>
+
+<section class="page" data-screen-label="09-5 結論" style="display:flex;flex-direction:column;gap:28px;padding:56px 60px 44px;background:#F3F1EB;overflow:hidden;font-family:'Zen Kaku Gothic New',sans-serif;color:#0F4A5F">
+  <div style="background:#EFB73C;border-radius:8px;padding:16px 28px;font-size:56px;font-weight:900;line-height:1.15;letter-spacing:-.03em;text-align:center">正直な結論</div>
+  <div style="background:#0F4A5F;border-radius:18px;padding:56px 44px;text-align:center;flex:1;display:flex;flex-direction:column;justify-content:center">
+    <div style="font-family:'Zen Maru Gothic',sans-serif;font-size:62px;font-weight:900;color:#fff;line-height:1.32">似ているのは<br /><span style="color:#EFB73C">「フェーズ」</span>だけ</div>
+    <p style="margin:24px 0 0;font-size:31px;line-height:1.6;color:#CFE3E9;font-weight:500">完成した街を見に行くのではなく、<br />変わっていく過程に立ち会える国です。</p>
+  </div>
+  <div style="background:#fff;border-radius:16px;padding:26px 34px;text-align:center"><div style="font-size:32px;font-weight:900;line-height:1.45">現地の定点観測は{{ handle }}で。<br /><span style="color:#C0552F">良いところも、弱いところも出します。</span></div></div>
+  <div style="display:flex;justify-content:space-between;align-items:center;font-size:24px;font-weight:700;color:#9AA8AE"><span>{{ handle }}</span><span>5 / 6</span></div>
+</section>
+
+
+<section class="page" data-screen-label="09-6 日本語の情報が少ない" style="display:flex;flex-direction:column;gap:28px;padding:56px 60px 44px;background:#F3F1EB;overflow:hidden;font-family:'Zen Kaku Gothic New',sans-serif;color:#0F4A5F">
+  <div style="background:#C0552F;border-radius:8px;padding:16px 28px;font-size:56px;font-weight:900;line-height:1.15;letter-spacing:-.03em;text-align:center;color:#fff">ひとつだけ、正直な弱点</div>
+  <div style="background:#0F4A5F;border-radius:18px;padding:48px 44px;flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center">
+    <div style="font-family:'Zen Maru Gothic',sans-serif;font-size:64px;font-weight:900;color:#fff;line-height:1.3">日本語の情報が<br /><span style="color:#EFB73C">とにかく少ない</span></div>
+    <p style="margin:22px 0 0;font-size:31px;line-height:1.6;color:#CFE3E9;font-weight:500">制度も相場も、日本語の一次情報がほぼありません。<br />調べようとしても、出てこないのが現状です。</p>
+  </div>
+  <p style="margin:0;font-size:33px;line-height:1.6;font-weight:500;text-wrap:pretty">情報が少ないことは、機会でもあり弱点でもあります。だからこのアカウントでは、現地で見たことを日本語で出していきます。</p>
+  <div style="background:#EFB73C;border-radius:16px;padding:28px 34px;text-align:center"><div style="font-size:36px;font-weight:900;line-height:1.4">良いところも、弱いところも出します</div><div style="margin-top:8px;font-size:30px;font-weight:700">{{ handle }}</div></div>
+  <div style="display:flex;justify-content:space-between;align-items:center;font-size:24px;font-weight:700;color:#9AA8AE"><span>{{ handle }}</span><span>6 / 6</span></div>
+</section>
+
+</doc-page>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1080,&quot;height&quot;:1350},&quot;handle&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;@uznow_jp&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;アカウント&quot;},&quot;cta&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;保存して見返す →&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;アカウント&quot;}}">
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      handle: this.props.handle ?? "@uznow_jp",
+      cta: this.props.cta ?? "保存して見返す →"
+    };
+  }
+}
+</script>
+</body>
+</html>
