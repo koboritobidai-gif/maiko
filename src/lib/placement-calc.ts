@@ -635,3 +635,81 @@ export function groupPlacementsByMonth(rows: PlacementForecastRow[]): PlacementM
       };
     });
 }
+
+// ─────────────────────────────────────────────
+// 新規入社決定人数(月別)
+// ─────────────────────────────────────────────
+
+/** 月別の新規入社決定人数(入社月ベース)。names は「氏名(企業名)」形式。 */
+export interface MonthlyNewPlacement {
+  /** 入社月(YYYY-MM)。 */
+  month: string;
+  count: number;
+  names: string[];
+}
+
+/** 新規入社決定人数を数え始める月(経営者指示 2026-11-30「9月以降」)。 */
+export const NEW_PLACEMENT_FROM_MONTH = "2026-09";
+
+/** 同一人物の照合キー(氏名+企業名の正規化一致)。 */
+function personKey(p: { name: string; company: string }): string {
+  return `${normalizePersonName(p.name)}|${normalizeCompanyForMatch(p.company)}`;
+}
+
+/**
+ * 同一人物(氏名+企業の正規化一致)が複数の入社日で出てきたら、最初(最も早い)の入社日の1件だけ残す。
+ * 入社日の変更・再掲での二重カウントを防ぐ。結果は入社日→氏名の昇順。
+ */
+export function distinctPersonFirstPlacements(placements: KpiPlacement[]): KpiPlacement[] {
+  const first = new Map<string, KpiPlacement>();
+  for (const p of placements) {
+    const key = personKey(p);
+    const cur = first.get(key);
+    if (!cur || p.hireDate < cur.hireDate) first.set(key, p);
+  }
+  return [...first.values()].sort((a, b) =>
+    a.hireDate === b.hireDate ? a.name.localeCompare(b.name, "ja") : a.hireDate < b.hireDate ? -1 : 1,
+  );
+}
+
+/**
+ * 入社月(入社日の月)ごとの新規入社決定人数。人単位のdistinct(分割払い等で毎月売上に載る人も1回だけ)。
+ * fromMonth(YYYY-MM)より前の月は除く。人数のある月だけを月の昇順で返す。
+ */
+export function countNewPlacementsByMonth(
+  placements: KpiPlacement[],
+  fromMonth: string = NEW_PLACEMENT_FROM_MONTH,
+): MonthlyNewPlacement[] {
+  const byMonth = new Map<string, string[]>();
+  for (const p of distinctPersonFirstPlacements(placements)) {
+    const month = p.hireDate.slice(0, 7);
+    if (month < fromMonth) continue;
+    byMonth.set(month, [...(byMonth.get(month) ?? []), `${p.name}(${p.company})`]);
+  }
+  return [...byMonth.entries()]
+    .sort(([a], [b]) => (a < b ? -1 : 1))
+    .map(([month, names]) => ({ month, count: names.length, names }));
+}
+
+/** fromMonth〜max(toMonth, 最後の月)の間で人数0の月も「0名」で埋める。 */
+export function fillEmptyMonths(
+  counts: MonthlyNewPlacement[],
+  fromMonth: string,
+  toMonth: string,
+): MonthlyNewPlacement[] {
+  const last = counts.length > 0 && counts[counts.length - 1].month > toMonth ? counts[counts.length - 1].month : toMonth;
+  const byMonth = new Map(counts.map((c) => [c.month, c]));
+  const result: MonthlyNewPlacement[] = [];
+  let [y, m] = fromMonth.split("-").map(Number);
+  for (;;) {
+    const key = `${y}-${String(m).padStart(2, "0")}`;
+    if (key > last) break;
+    result.push(byMonth.get(key) ?? { month: key, count: 0, names: [] });
+    m += 1;
+    if (m > 12) {
+      y += 1;
+      m = 1;
+    }
+  }
+  return result;
+}

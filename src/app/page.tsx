@@ -185,6 +185,7 @@ export default async function TodayDashboardPage() {
       revenueErrorMessage={revenueResult.errorMessage}
       placements={{
         rows: placementRows,
+        monthlyNewPlacements: placementResult.monthlyNewPlacements,
         status: placementResult.status,
         shareNeeded: placementResult.shareNeeded,
         warnings: placementResult.warnings,

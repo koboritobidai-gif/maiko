@@ -17,6 +17,7 @@ import {
   MAX_FEE_YEN,
   paymentMonthLabel,
   type FeeOption,
+  type MonthlyNewPlacement,
   type PlacementForecastRow,
   type PlacementMonthGroup,
 } from "@/lib/placement-calc";
@@ -399,8 +400,51 @@ function MonthBlock({ group }: { group: PlacementMonthGroup }) {
   );
 }
 
+/** 「2026-09」→「2026年9月」。 */
+function monthLabel(month: string): string {
+  const [y, m] = month.split("-").map(Number);
+  return `${y}年${m}月`;
+}
+
+/** 月別の新規入社決定人数(人単位・入社月ベース)。毎月支払いのある人は重複カウントしない。 */
+function NewPlacementsTable({ months }: { months: MonthlyNewPlacement[] }) {
+  return (
+    <div className="flex flex-col gap-1">
+      <h3 className="text-[12px] font-bold" style={{ color: "var(--color-navy)" }}>
+        新規入社決定(月別)
+      </h3>
+      <div
+        className="rounded-lg border px-3 py-1"
+        style={{ borderColor: "var(--color-border)", background: "var(--color-card)" }}
+      >
+        <table className="w-full text-[12px]">
+          <tbody>
+            {months.map((m) => (
+              <tr key={m.month} className="align-top">
+                <td className="whitespace-nowrap py-1.5 pr-3 font-semibold" style={{ color: "var(--color-navy)" }}>
+                  {monthLabel(m.month)}
+                </td>
+                <td className="whitespace-nowrap py-1.5 pr-3 font-bold" style={{ color: "var(--color-navy)" }}>
+                  {m.count}名
+                </td>
+                <td className="py-1.5 text-[10px] leading-relaxed" style={{ color: "var(--color-text-muted)" }}>
+                  {m.names.join("、")}
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p className="text-[10px] leading-relaxed" style={{ color: "var(--color-text-muted)" }}>
+        ※入社日が決まった人数(入社月ベース・辞退除く)。同じ人は初回のみ数え、分割払い等で毎月支払いがある人も重複カウントしません
+      </p>
+    </div>
+  );
+}
+
 export default function PlacementForecastSection({
   rows,
+  monthlyNewPlacements,
   status,
   shareNeeded,
   warnings,
@@ -408,6 +452,7 @@ export default function PlacementForecastSection({
   hideHeader = false,
 }: {
   rows: PlacementForecastRow[];
+  monthlyNewPlacements: MonthlyNewPlacement[];
   status: SourceStatus;
   shareNeeded: boolean;
   warnings: string[];
@@ -446,6 +491,8 @@ export default function PlacementForecastSection({
           {w}
         </p>
       ))}
+
+      {monthlyNewPlacements.length > 0 && <NewPlacementsTable months={monthlyNewPlacements} />}
 
       {status !== "live-error" && groups.length === 0 && (
         <p className="rounded-lg border px-3 py-2 text-[11px]" style={mutedNote}>

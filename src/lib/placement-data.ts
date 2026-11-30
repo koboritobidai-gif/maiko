@@ -28,13 +28,16 @@ import { isNextDynamicUsageError } from "./next-dynamic-usage-error";
 import {
   applyFeeDecision,
   buildForecastRow,
+  countNewPlacementsByMonth,
+  fillEmptyMonths,
   findCompanyMatch,
+  NEW_PLACEMENT_FROM_MONTH,
   normalizePersonName,
   shiftDateKey,
   parseFeeTerms,
   todayJstKey,
 } from "./placement-calc";
-import type { ExtractedIncome, KpiPlacement, PlacementForecastRow } from "./placement-calc";
+import type { ExtractedIncome, KpiPlacement, MonthlyNewPlacement, PlacementForecastRow } from "./placement-calc";
 import { decisionsByKey, loadPlacementDecisions, placementDecisionKey } from "./placement-decisions";
 import { PLACEMENT_FEE_OVERRIDES } from "./placement-fee-overrides";
 import type { SourceStatus } from "./types";
@@ -52,6 +55,8 @@ const DEFAULT_FEE_SHEET_ID = "1sB33n8G_7ZL1geOjDMPScmOxQYFyGdU3P8EiSvWweQM";
 export interface PlacementDataResult {
   /** 入社日確定者ごとの行(請求書手配済みの判定は画面側のページで売上シートと突き合わせて付ける)。 */
   rows: PlacementForecastRow[];
+  /** 2026年9月以降の月別「新規入社決定人数」(人単位・入社月ベース。今月まで人数0の月も含む)。 */
+  monthlyNewPlacements: MonthlyNewPlacement[];
   status: SourceStatus;
   /** KPI表.xlsxがサービスアカウントに共有されていない(403/404)。画面は共有案内を表示する。 */
   shareNeeded: boolean;
@@ -92,7 +97,22 @@ function loadDemoPlacements(now: Date): PlacementDataResult {
       income,
     }),
   );
-  return { rows, status: "demo", shareNeeded: false, warnings: [] };
+  // 月別新規入社人数のデモ(今月と先月の2ヶ月分)。
+  const thisMonth = today.slice(0, 7);
+  const lastMonth = shiftDateKey(`${thisMonth}-01`, -1).slice(0, 7);
+  const monthlyNewPlacements = fillEmptyMonths(
+    countNewPlacementsByMonth(
+      [
+        { name: "鈴木 一郎", company: "デモ運輸", hireDate: `${lastMonth}-10` },
+        { name: "高橋 美咲", company: "デモ商事", hireDate: `${lastMonth}-20` },
+        ...demoPeople.map((d) => d.placement),
+      ],
+      "0000-00",
+    ),
+    thisMonth < NEW_PLACEMENT_FROM_MONTH ? thisMonth : NEW_PLACEMENT_FROM_MONTH,
+    thisMonth,
+  );
+  return { rows, monthlyNewPlacements, status: "demo", shareNeeded: false, warnings: [] };
 }
 
 /** 企業一覧シートの契約企業を取得する。失敗しても入社日確定者の表示は続けるため、警告文字列を返す。 */
@@ -121,10 +141,16 @@ async function loadLive(
   try {
     const accessToken = await getAccessToken(undefined);
     const today = todayJstKey(now);
-    const [placements, fee] = await Promise.all([
+    const [kpi, fee] = await Promise.all([
       fetchKpiPlacements(accessToken, today),
       loadFeeCompanies(accessToken),
     ]);
+    const placements = kpi.placements;
+    const monthlyNewPlacements = fillEmptyMonths(
+      countNewPlacementsByMonth(kpi.sinceSeptember, NEW_PLACEMENT_FROM_MONTH),
+      NEW_PLACEMENT_FROM_MONTH,
+      today.slice(0, 7),
+    );
     const warnings: string[] = fee.warning ? [fee.warning] : [];
 
     // 各人の契約条件を引き、年収が必要な人(固定額でない・手動補正で報酬が確定していない人)だけSlackを読む。
@@ -189,12 +215,13 @@ async function loadLive(
       }),
     );
 
-    return { rows, status: "live", shareNeeded: false, warnings };
+    return { rows, monthlyNewPlacements, status: "live", shareNeeded: false, warnings };
   } catch (error) {
     if (isNextDynamicUsageError(error)) throw error;
     console.warn("[placement-data] 入社決定の入金予定の取得に失敗しました:", error);
     return {
       rows: [],
+      monthlyNewPlacements: [],
       status: "live-error",
       shareNeeded: error instanceof KpiXlsxNotSharedError,
       warnings: [],
@@ -241,5 +268,12 @@ async function withDecisions(result: PlacementDataResult): Promise<PlacementData
  * 裏側では loadLive() が走り続けており、完了すればモジュールキャッシュに反映される。
  */
 export function placementDataTimeoutFallback(): PlacementDataResult {
-  return { rows: [], status: "live-error", shareNeeded: false, warnings: [], errorMessage: TIMEOUT_FALLBACK_MESSAGE };
+  return {
+    rows: [],
+    monthlyNewPlacements: [],
+    status: "live-error",
+    shareNeeded: false,
+    warnings: [],
+    errorMessage: TIMEOUT_FALLBACK_MESSAGE,
+  };
 }

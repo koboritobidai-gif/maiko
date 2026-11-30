@@ -15,7 +15,7 @@ import type {
   PrimaryMonthSnapshot,
   RevenueMonthSummary,
 } from "@/lib/metrics";
-import type { PlacementForecastRow } from "@/lib/placement-calc";
+import type { MonthlyNewPlacement, PlacementForecastRow } from "@/lib/placement-calc";
 import type { SalesMonthlyStats } from "@/lib/sales-stats";
 import type { CaMonthlyStats } from "@/lib/slack-ca-stats";
 import { sourceBadgeLabel } from "@/lib/source-status";
@@ -327,6 +327,7 @@ interface DashboardViewProps {
   /** 入社決定の入金予定(見込み)。KPI表.xlsxの入社日確定者×企業一覧の契約条件×労働条件通知書の年収。 */
   placements: {
     rows: PlacementForecastRow[];
+    monthlyNewPlacements: MonthlyNewPlacement[];
     status: SourceStatus;
     shareNeeded: boolean;
     warnings: string[];
@@ -683,6 +684,7 @@ export default function DashboardView({
         <Collapsible title="入社決定の入金予定(見込み)">
           <PlacementForecastSection
             rows={placements.rows}
+            monthlyNewPlacements={placements.monthlyNewPlacements}
             status={placements.status}
             shareNeeded={placements.shareNeeded}
             warnings={placements.warnings}
